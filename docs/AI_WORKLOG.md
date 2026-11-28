@@ -12,6 +12,13 @@ Tool: Claude Code CLI.
 
 The order differed from the brief's priority list: the admin screens came before the worker.
 
+After the first version of these documents:
+
+- Reorganised the folders, redesigned the pages with Radix Themes, and moved boundary types to `src/types`.
+- Checked every screen and flow in the browser.
+- Renamed files with role suffixes, such as `order.service.ts`.
+- Merged the three Compose files and two env files into one of each, as there is no production deployment.
+
 ### Commit history
 
 Not every commit was made as its code was written. The state machine, order creation, login page, attempt limit and admin work were built first, then committed in build order as seven commits. The worker and customer pages were also split into commits after they were built. Each of those commits was checked on its own (type check, lint, tests, format, build). Commit times are real.
@@ -44,9 +51,11 @@ Not every commit was made as its code was written. The state machine, order crea
 | A lost server reply replaced the order form and lost the idempotency key, so sending again could create a second order                            | A prover agent read the code                  | Keep the form and key on failure, reproduced and checked in the browser        |
 | `/orders/new` had no session check, because the lead's brief called it a static page                                                              | Review during proving                         | Check the session before showing the form                                      |
 | `app` and `worker` built the same image at once, stalling for about 13 minutes                                                                    | The run took far too long                     | Build once, cache downloaded packages                                          |
+| `docker:dev:deps` kept the old Next.js cache, so the app logged "module not found" after a package change                                         | Reading container logs after a browser check  | Clear the cache volume too                                                     |
 
 ## Changed by hand
 
+- Reorganised the folder structure, redesigned the pages and moved the types.
 - Corrected configuration that Claude Code got wrong.
   - TODO: list the files and what changed in each.
 - Filled in database passwords, ran commands, and made some of the commits.
@@ -55,17 +64,20 @@ Not every commit was made as its code was written. The state machine, order crea
 
 Wall clock on 28 November 2026 (UTC+5), taken from session and commit timestamps. It includes waiting for builds and agents.
 
-| Phase                                        | From  | To    | Minutes |
-| -------------------------------------------- | ----- | ----- | ------- |
-| Reading and questioning the brief            | 20:24 | 20:32 | 8       |
-| Setup: containers, database, tooling, schema | 20:32 | 21:09 | 37      |
-| Seed, state machine, order creation          | 21:09 | 21:29 | 20      |
-| Login route, login page, attempt limit       | 21:29 | 21:47 | 18      |
-| Admin pages and API routes                   | 21:47 | 21:58 | 11      |
-| Committing in parts                          | 21:58 | 22:10 | 12      |
-| Provider interface and worker                | 22:10 | 22:31 | 21      |
-| Customer pages                               | 22:31 | 22:51 | 20      |
-| Documents and README                         | 22:51 | 22:57 | 6       |
-| **Total**                                    |       |       | **153** |
+| Phase                                                   | From  | To    | Minutes |
+| ------------------------------------------------------- | ----- | ----- | ------- |
+| Reading and questioning the brief                       | 20:24 | 20:32 | 8       |
+| Setup: containers, database, tooling, schema            | 20:32 | 21:09 | 37      |
+| Seed, state machine, order creation                     | 21:09 | 21:29 | 20      |
+| Login route, login page, attempt limit                  | 21:29 | 21:47 | 18      |
+| Admin pages and API routes                              | 21:47 | 21:58 | 11      |
+| Committing in parts                                     | 21:58 | 22:10 | 12      |
+| Provider interface and worker                           | 22:10 | 22:31 | 21      |
+| Customer pages                                          | 22:31 | 22:51 | 20      |
+| Documents and README                                    | 22:51 | 22:57 | 6       |
+| Folder refactor and page redesign                       | 22:57 | 23:10 | 13      |
+| Browser checks and fixes                                | 23:10 | 23:35 | 25      |
+| File naming, types, one Compose and env file, documents | 23:35 | 23:53 | 18      |
+| **Total**                                               |       |       | **209** |
 
 The demo video is not included.

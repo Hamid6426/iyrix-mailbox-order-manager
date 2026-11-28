@@ -20,7 +20,7 @@ The app and the worker are separate processes. They share the services and talk 
 
 ### 1. Layered code (service layer and repositories)
 
-- **Where:** `src/app`, `src/services`, `src/repositories`, `src/lib`, `src/schemas`.
+- **Where:** `src/app`, `src/services`, `src/repositories`, `src/lib`, `src/schemas`, `src/types`. File names carry the role: `order.service.ts`, `order.repository.ts`, `order.schema.ts`.
 - **Why:** pages, API routes, the worker and the tests all call the same services. Services own permissions and transactions. Repositories hold queries only. Services receive the database as an argument, so tests pass a test database.
 - **Rejected:** queries inside Server Components and route handlers. Less code at first, but rules get copied and cannot be tested without Next.js.
 
@@ -73,7 +73,7 @@ The app and the worker are separate processes. They share the services and talk 
 
 ### 8. Validation at the boundary
 
-- **Where:** zod schemas in `src/schemas`, parsed inside services.
+- **Where:** zod schemas in `src/schemas`, parsed inside services. Types derived from them are in `src/types`.
 - **Why:** every caller gets the same rules, and the input type comes from the schema.
 - **Rejected:** validating only in the form. Anyone can call the server directly. Database checks back up the most important rules.
 
