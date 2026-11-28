@@ -1,16 +1,13 @@
-import { AttemptLimiter } from "../auth/attempt-limiter";
-import { hashPassword, verifyPassword } from "../auth/password";
-import { findUserByEmail } from "../db/repositories/user-repository";
-import type { Database } from "../db/types";
-import {
-  InvalidCredentialsError,
-  TooManyAttemptsError,
-} from "../domain/errors";
-import { loginSchema } from "../domain/login";
-import type { CurrentUser } from "../domain/user";
+import type { Database } from "@/db/types";
+import { createAttemptLimiter } from "@/lib/auth/attempt-limiter";
+import { hashPassword, verifyPassword } from "@/lib/auth/password";
+import { invalidCredentialsError, tooManyAttemptsError } from "@/lib/errors";
+import type { CurrentUser } from "@/lib/user";
+import { findUserByEmail } from "@/repositories/user-repository";
+import { loginSchema } from "@/schemas/login";
 
 // 5 tries per email in 15 minutes. A correct password clears the count.
-const loginLimiter = new AttemptLimiter({
+const loginLimiter = createAttemptLimiter({
   maxAttempts: 5,
   windowMs: 15 * 60 * 1000,
   maxKeys: 10_000,
@@ -33,7 +30,7 @@ export async function authenticate(
   // Applies to unknown emails too, so it does not reveal which ones exist.
   const attempt = loginLimiter.take(email);
   if (!attempt.allowed) {
-    throw new TooManyAttemptsError(attempt.retryAfterSeconds);
+    throw tooManyAttemptsError(attempt.retryAfterSeconds);
   }
 
   const user = await findUserByEmail(database, email);
@@ -45,7 +42,7 @@ export async function authenticate(
   );
 
   if (!user || !matches) {
-    throw new InvalidCredentialsError();
+    throw invalidCredentialsError();
   }
   loginLimiter.reset(email);
   return { id: user.id, role: user.role };

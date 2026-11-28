@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { requireAdminPage } from "@/auth/current-user";
+import { requireAdminPage } from "@/lib/auth/current-user";
 import { getDb } from "@/db";
 import {
   type OrderListQuery,
   orderListPageQuerySchema,
-} from "@/domain/admin-orders";
-import { PROVIDERS } from "@/domain/order";
-import { canTransition, ORDER_STATUSES } from "@/domain/order-status";
+} from "@/schemas/admin-orders";
+import { PROVIDERS } from "@/schemas/order";
+import { canTransition, ORDER_STATUSES } from "@/lib/order-status";
 import { listOrders } from "@/services/admin-order-service";
 
 import {

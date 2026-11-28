@@ -1,4 +1,4 @@
-import type { OrderStatus } from "@/domain/order-status";
+import type { OrderStatus } from "@/lib/order-status";
 
 import { STATUS_LABELS } from "./format";
 

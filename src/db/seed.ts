@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 
-import { hashPassword } from "../auth/password";
-import { getDb } from "./index";
-import { users } from "./schema";
+import { getDb } from "@/db/index";
+import { users } from "@/db/schema";
+import { hashPassword } from "@/lib/auth/password";
 
 // Demo logins for local use only. They are also listed in README.md.
 const SEED_USERS = [

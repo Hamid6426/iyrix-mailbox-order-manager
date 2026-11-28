@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 
-import type { CurrentUser } from "@/domain/user";
-import type { ErrorBody } from "@/http/error-response";
+import type { CurrentUser } from "@/lib/user";
+import type { ErrorBody } from "@/lib/http/error-response";
 
 const inputClass =
   "w-full rounded-md border border-foreground/20 bg-transparent px-3 py-2 aria-invalid:border-red-500";

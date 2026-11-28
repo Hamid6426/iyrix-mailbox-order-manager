@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 
-import { getDbCredentials } from "../../src/db/env";
+import { getDbCredentials } from "@/db/env";
 
 /** Same server as development, separate database. */
 export function getTestDbCredentials() {

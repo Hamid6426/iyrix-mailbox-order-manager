@@ -1,4 +1,4 @@
-import type { getDb } from "./index";
+import type { getDb } from "@/db/index";
 
 export type Database = Omit<ReturnType<typeof getDb>, "$client">;
 

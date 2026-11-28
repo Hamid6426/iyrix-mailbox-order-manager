@@ -1,14 +1,14 @@
+import type { Database } from "@/db/types";
+import { forbiddenError, idempotencyConflictError } from "@/lib/errors";
+import type { CurrentUser } from "@/lib/user";
 import {
   findOrderByIdempotencyKey,
   insertMailboxes,
   insertOrderEvent,
   insertOrderIfNew,
   type Order,
-} from "../db/repositories/order-repository";
-import type { Database } from "../db/types";
-import { ForbiddenError, IdempotencyConflictError } from "../domain/errors";
-import { createOrderSchema, mailboxAddresses } from "../domain/order";
-import type { CurrentUser } from "../domain/user";
+} from "@/repositories/order-repository";
+import { createOrderSchema, mailboxAddresses } from "@/schemas/order";
 
 export type CreateOrderResult = {
   readonly order: Order;
@@ -28,7 +28,7 @@ export async function createOrder(
   rawInput: unknown,
 ): Promise<CreateOrderResult> {
   if (user.role !== "CUSTOMER") {
-    throw new ForbiddenError("Only customers can create orders.");
+    throw forbiddenError("Only customers can create orders.");
   }
   const input = createOrderSchema.parse(rawInput);
 
@@ -53,7 +53,7 @@ export async function createOrder(
         existing.provider !== input.provider ||
         existing.mailboxCount !== input.mailboxCount
       ) {
-        throw new IdempotencyConflictError();
+        throw idempotencyConflictError();
       }
       return { order: existing, created: false };
     }

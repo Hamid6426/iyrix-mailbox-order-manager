@@ -31,26 +31,26 @@ Before calling a change done: `typecheck`, `lint`, `format:check`, `test`, `buil
 ## Layers
 
 ```
-src/app          pages, route handlers, Server Actions: check session, parse, call a service
-src/services     workflows and permission checks, own the transactions
-src/db           schema, repositories (queries only)
-src/domain       pure rules and types, no database or Next.js imports
-src/providers    mailbox provider interface and mocks
-src/worker       the worker process
-src/auth         passwords, session token, session guards, attempt limiter
-src/http         error to HTTP response
-src/components   UI shared by admin and customer pages
+src/app            pages, route handlers, Server Actions: check session, parse, call a service
+src/components     UI shared by admin and dash pages (Radix UI + lucide-react)
+src/db             schema, connection, seed, types
+src/lib            pure rules, errors, auth, http helpers, mailbox providers
+src/repositories   database queries only
+src/schemas        zod schemas and boundary DTO types
+src/services       workflows and permission checks, own the transactions
+src/worker         the worker process
+tests/unit         unit tests mirroring src/
 tests/integration  tests against a real database
 ```
 
 ## Rules
 
 - No business logic in route handlers, actions or components.
-- Order status changes only through `src/domain/order-status.ts`, and each one writes an `order_events` row in the same transaction.
+- Order status changes only through `src/lib/order-status.ts`, and each one writes an `order_events` row in the same transaction.
 - Every page, Server Action and route handler checks the session itself, before any query. A layout is not a guard.
 - Customer queries are always scoped by the customer ID.
-- Expected failures are `DomainError` subclasses. Only `src/http/error-response.ts` turns errors into responses.
-- Code under `src/services`, `src/db` and `src/worker` uses relative imports (the worker and seed run through `tsx`). Code under `src/app` uses `@/`.
+- Expected failures are functional `DomainError` values from `src/lib/errors.ts`. Only `src/lib/http/error-response.ts` turns errors into responses.
+- Use `@/*` for `src/*` imports and `#/*` for `tests/*` imports.
 - No em dashes in code, comments or documents.
 
 ## Gotchas

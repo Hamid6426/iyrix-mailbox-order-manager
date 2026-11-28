@@ -1,8 +1,8 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { getDb } from "../db/index";
-import { createProviderRegistry } from "../providers/registry";
-import { processNextOrder } from "../services/provisioning-service";
+import { getDb } from "@/db/index";
+import { createProviderRegistry } from "@/lib/providers/registry";
+import { processNextOrder } from "@/services/provisioning-service";
 
 const IDLE_WAIT_MS = 2000;
 const ERROR_WAIT_MS = 5000;

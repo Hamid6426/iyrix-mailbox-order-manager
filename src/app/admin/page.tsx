@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { requireAdminPage } from "@/auth/current-user";
+import { requireAdminPage } from "@/lib/auth/current-user";
 import { getDb } from "@/db";
-import { ORDER_STATUSES } from "@/domain/order-status";
+import { ORDER_STATUSES } from "@/lib/order-status";
 import { getOrderStatusCounts } from "@/services/admin-order-service";
 
 import { STATUS_LABELS } from "@/components/format";

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { type PropsWithChildren, Suspense } from "react";
 
-import { requireAdminPage } from "@/auth/current-user";
+import { requireAdminPage } from "@/lib/auth/current-user";
 import { getDb } from "@/db";
-import { NotFoundError } from "@/domain/errors";
-import { canTransition } from "@/domain/order-status";
+import { isErrorCode } from "@/lib/errors";
+import { canTransition } from "@/lib/order-status";
 import { getOrderDetail } from "@/services/admin-order-service";
 
 import {
@@ -48,7 +48,7 @@ async function OrderDetail({
   const { id } = await params;
   const order = await getOrderDetail(getDb(), user, id).catch(
     (error: unknown) => {
-      if (error instanceof NotFoundError) {
+      if (isErrorCode(error, "NOT_FOUND")) {
         return null;
       }
       throw error;

@@ -3,22 +3,18 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 
-import { mailboxes, orderEvents, orders, users } from "../../src/db/schema";
-import { orderListQuerySchema } from "../../src/domain/admin-orders";
-import { ForbiddenError, NotFoundError } from "../../src/domain/errors";
-import type { Provider } from "../../src/domain/order";
-import {
-  InvalidTransitionError,
-  type OrderStatus,
-} from "../../src/domain/order-status";
-import type { CurrentUser, UserRole } from "../../src/domain/user";
+import { mailboxes, orderEvents, orders, users } from "@/db/schema";
+import type { OrderStatus } from "@/lib/order-status";
+import type { CurrentUser, UserRole } from "@/lib/user";
+import { orderListQuerySchema } from "@/schemas/admin-orders";
+import type { Provider } from "@/schemas/order";
 import {
   getOrderDetail,
   getOrderStatusCounts,
   listOrders,
   retryOrder,
-} from "../../src/services/admin-order-service";
-import { getTestDbCredentials } from "./test-database";
+} from "@/services/admin-order-service";
+import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());
 const db = drizzle({ client: pool });
@@ -265,9 +261,9 @@ describe("admin orders", () => {
       async (id) => {
         await addOrder();
 
-        await expect(getOrderDetail(db, admin, id)).rejects.toThrow(
-          NotFoundError,
-        );
+        await expect(getOrderDetail(db, admin, id)).rejects.toMatchObject({
+          code: "NOT_FOUND",
+        });
       },
     );
   });
@@ -321,9 +317,12 @@ describe("admin orders", () => {
         });
         const before = await mailboxRows(order.id);
 
-        await expect(retryOrder(db, admin, order.id)).rejects.toThrow(
-          new InvalidTransitionError(status, "PENDING", "ADMIN"),
-        );
+        await expect(retryOrder(db, admin, order.id)).rejects.toMatchObject({
+          code: "INVALID_TRANSITION",
+          from: status,
+          to: "PENDING",
+          actor: "ADMIN",
+        });
 
         expect(await db.select().from(orders)).toEqual([order]);
         expect(await mailboxRows(order.id)).toEqual(before);
@@ -336,7 +335,9 @@ describe("admin orders", () => {
       async (id) => {
         await addFailedOrder();
 
-        await expect(retryOrder(db, admin, id)).rejects.toThrow(NotFoundError);
+        await expect(retryOrder(db, admin, id)).rejects.toMatchObject({
+          code: "NOT_FOUND",
+        });
         expect(await db.$count(orderEvents)).toBe(0);
       },
     );
@@ -354,7 +355,7 @@ describe("admin orders", () => {
       );
       expect(reasons).toHaveLength(9);
       for (const reason of reasons) {
-        expect(reason).toBeInstanceOf(InvalidTransitionError);
+        expect(reason).toMatchObject({ code: "INVALID_TRANSITION" });
       }
       expect(await db.$count(orderEvents)).toBe(1);
     });
@@ -384,18 +385,18 @@ describe("admin orders", () => {
     const order = await addFailedOrder();
     const query = orderListQuerySchema.parse({});
 
-    await expect(listOrders(db, customer, query)).rejects.toThrow(
-      ForbiddenError,
-    );
-    await expect(getOrderStatusCounts(db, customer)).rejects.toThrow(
-      ForbiddenError,
-    );
-    await expect(getOrderDetail(db, customer, order.id)).rejects.toThrow(
-      ForbiddenError,
-    );
-    await expect(retryOrder(db, customer, order.id)).rejects.toThrow(
-      ForbiddenError,
-    );
+    await expect(listOrders(db, customer, query)).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
+    await expect(getOrderStatusCounts(db, customer)).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
+    await expect(getOrderDetail(db, customer, order.id)).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
+    await expect(retryOrder(db, customer, order.id)).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
     expect(await db.select().from(orders)).toEqual([order]);
     expect(await db.$count(orderEvents)).toBe(0);
   });

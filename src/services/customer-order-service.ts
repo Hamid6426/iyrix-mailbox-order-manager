@@ -1,29 +1,29 @@
+import type { Database } from "@/db/types";
+import { type DomainError, forbiddenError, notFoundError } from "@/lib/errors";
+import type { CurrentUser } from "@/lib/user";
 import {
   countCustomerOrders,
   findCustomerOrderSummary,
   selectCustomerOrderEvents,
   selectCustomerOrderMailboxes,
   selectCustomerOrderSummaries,
-} from "../db/repositories/customer-order-repository";
-import type { Database } from "../db/types";
-import { orderIdSchema } from "../domain/admin-orders";
+} from "@/repositories/customer-order-repository";
+import { orderIdSchema } from "@/schemas/admin-orders";
 import {
   CUSTOMER_PAGE_SIZE,
   type CustomerOrderDetail,
   type CustomerOrderList,
   type CustomerOrderListQuery,
-} from "../domain/customer-orders";
-import { ForbiddenError, NotFoundError } from "../domain/errors";
-import type { CurrentUser } from "../domain/user";
+} from "@/schemas/customer-orders";
 
 function assertCustomer(user: CurrentUser): void {
   if (user.role !== "CUSTOMER") {
-    throw new ForbiddenError("Only customers can do this.");
+    throw forbiddenError("Only customers can do this.");
   }
 }
 
-function orderNotFound(): NotFoundError {
-  return new NotFoundError("Order not found.");
+function orderNotFound(): DomainError {
+  return notFoundError("Order not found.");
 }
 
 /** An ID that is not a UUID cannot match any order. */

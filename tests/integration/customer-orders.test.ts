@@ -3,15 +3,14 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 
-import { mailboxes, orderEvents, orders, users } from "../../src/db/schema";
-import { customerOrderListQuerySchema } from "../../src/domain/customer-orders";
-import { ForbiddenError, NotFoundError } from "../../src/domain/errors";
-import type { CurrentUser, UserRole } from "../../src/domain/user";
+import { mailboxes, orderEvents, orders, users } from "@/db/schema";
+import type { CurrentUser, UserRole } from "@/lib/user";
+import { customerOrderListQuerySchema } from "@/schemas/customer-orders";
 import {
   getCustomerOrder,
   listCustomerOrders,
-} from "../../src/services/customer-order-service";
-import { getTestDbCredentials } from "./test-database";
+} from "@/services/customer-order-service";
+import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());
 const db = drizzle({ client: pool });
@@ -224,12 +223,12 @@ describe("customer orders", () => {
     it("does not find another customer's order", async () => {
       const order = await addOrderWithHistory(stranger);
 
-      await expect(getCustomerOrder(db, customer, order.id)).rejects.toThrow(
-        new NotFoundError("Order not found."),
-      );
       await expect(
         getCustomerOrder(db, customer, order.id),
-      ).rejects.toBeInstanceOf(NotFoundError);
+      ).rejects.toMatchObject({
+        code: "NOT_FOUND",
+        message: "Order not found.",
+      });
     });
 
     it.each([UNKNOWN_ID, "not-a-uuid"])(
@@ -237,12 +236,10 @@ describe("customer orders", () => {
       async (id) => {
         await addOrder();
 
-        await expect(getCustomerOrder(db, customer, id)).rejects.toThrow(
-          new NotFoundError("Order not found."),
-        );
-        await expect(getCustomerOrder(db, customer, id)).rejects.toBeInstanceOf(
-          NotFoundError,
-        );
+        await expect(getCustomerOrder(db, customer, id)).rejects.toMatchObject({
+          code: "NOT_FOUND",
+          message: "Order not found.",
+        });
       },
     );
   });
@@ -261,9 +258,9 @@ describe("customer orders", () => {
   it("does not let an admin use the customer reads", async () => {
     const order = await addOrderWithHistory();
 
-    await expect(list(admin)).rejects.toThrow(ForbiddenError);
-    await expect(getCustomerOrder(db, admin, order.id)).rejects.toThrow(
-      ForbiddenError,
-    );
+    await expect(list(admin)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(getCustomerOrder(db, admin, order.id)).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
   });
 });

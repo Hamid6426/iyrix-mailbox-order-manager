@@ -4,14 +4,10 @@ import { Pool } from "pg";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 
-import { mailboxes, orderEvents, orders, users } from "../../src/db/schema";
-import {
-  ForbiddenError,
-  IdempotencyConflictError,
-} from "../../src/domain/errors";
-import type { CurrentUser } from "../../src/domain/user";
-import { createOrder } from "../../src/services/order-service";
-import { getTestDbCredentials } from "./test-database";
+import { mailboxes, orderEvents, orders, users } from "@/db/schema";
+import type { CurrentUser } from "@/lib/user";
+import { createOrder } from "@/services/order-service";
+import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());
 const db = drizzle({ client: pool });
@@ -106,7 +102,7 @@ describe("createOrder", () => {
 
     await expect(
       createOrder(db, alice, { ...input, mailboxCount: 4 }),
-    ).rejects.toThrow(IdempotencyConflictError);
+    ).rejects.toMatchObject({ code: "IDEMPOTENCY_CONFLICT" });
     expect(await db.$count(orders)).toBe(1);
   });
 
@@ -130,7 +126,7 @@ describe("createOrder", () => {
   it("does not let an admin create an order", async () => {
     await expect(
       createOrder(db, { ...alice, role: "ADMIN" }, input),
-    ).rejects.toThrow(ForbiddenError);
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
     expect(await db.$count(orders)).toBe(0);
   });
 

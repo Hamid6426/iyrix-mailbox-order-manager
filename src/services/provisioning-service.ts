@@ -1,9 +1,13 @@
 import { randomUUID } from "node:crypto";
 
+import type { Database } from "@/db/types";
+import { assertTransition } from "@/lib/order-status";
 import {
-  insertOrderEvent,
-  type Order,
-} from "../db/repositories/order-repository";
+  isProviderError,
+  type MailboxProvider,
+  type ProviderRegistry,
+} from "@/lib/providers/mailbox-provider";
+import { insertOrderEvent, type Order } from "@/repositories/order-repository";
 import {
   countUnfinishedMailboxes,
   lockNextClaimableOrder,
@@ -13,14 +17,7 @@ import {
   renewLease,
   selectUnfinishedMailboxes,
   updateMailbox,
-} from "../db/repositories/provisioning-repository";
-import type { Database } from "../db/types";
-import { assertTransition } from "../domain/order-status";
-import {
-  type MailboxProvider,
-  ProviderError,
-  type ProviderRegistry,
-} from "../providers/mailbox-provider";
+} from "@/repositories/provisioning-repository";
 
 export type ProvisioningOptions = {
   /** How long a silent worker keeps an order before another may take it. */
@@ -167,7 +164,7 @@ async function callProvider(
     const { externalId } = await provider.createMailbox(address);
     return { status: "ACTIVE", externalId };
   } catch (error) {
-    if (error instanceof ProviderError) {
+    if (isProviderError(error)) {
       return { status: "FAILED", error: error.message };
     }
     // Unexpected details stay in the worker log.

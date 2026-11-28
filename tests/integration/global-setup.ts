@@ -2,8 +2,8 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client, escapeIdentifier, Pool } from "pg";
 
-import { getDbCredentials } from "../../src/db/env";
-import { getTestDbCredentials } from "./test-database";
+import { getDbCredentials } from "@/db/env";
+import { getTestDbCredentials } from "#/integration/test-database";
 
 /** Creates the test database if needed and applies the real migrations. */
 export default async function setup(): Promise<void> {

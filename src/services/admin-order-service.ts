@@ -1,3 +1,7 @@
+import type { Database } from "@/db/types";
+import { type DomainError, forbiddenError, notFoundError } from "@/lib/errors";
+import { assertTransition, invalidTransitionError } from "@/lib/order-status";
+import type { CurrentUser } from "@/lib/user";
 import {
   countOrders,
   countOrdersByStatus,
@@ -8,9 +12,8 @@ import {
   selectOrderEvents,
   selectOrderMailboxes,
   selectOrderSummaries,
-} from "../db/repositories/admin-order-repository";
-import { insertOrderEvent } from "../db/repositories/order-repository";
-import type { Database } from "../db/types";
+} from "@/repositories/admin-order-repository";
+import { insertOrderEvent } from "@/repositories/order-repository";
 import {
   ADMIN_PAGE_SIZE,
   type AdminOrderDetail,
@@ -18,22 +21,16 @@ import {
   orderIdSchema,
   type OrderListQuery,
   type OrderStatusCounts,
-} from "../domain/admin-orders";
-import { ForbiddenError, NotFoundError } from "../domain/errors";
-import {
-  assertTransition,
-  InvalidTransitionError,
-} from "../domain/order-status";
-import type { CurrentUser } from "../domain/user";
+} from "@/schemas/admin-orders";
 
 function assertAdmin(user: CurrentUser): void {
   if (user.role !== "ADMIN") {
-    throw new ForbiddenError("Only admins can do this.");
+    throw forbiddenError("Only admins can do this.");
   }
 }
 
-function orderNotFound(): NotFoundError {
-  return new NotFoundError("Order not found.");
+function orderNotFound(): DomainError {
+  return notFoundError("Order not found.");
 }
 
 /** An ID that is not a UUID cannot match any order. */
@@ -125,7 +122,7 @@ export async function retryOrder(
       if (!status) {
         throw orderNotFound();
       }
-      throw new InvalidTransitionError(status, "PENDING", "ADMIN");
+      throw invalidTransitionError(status, "PENDING", "ADMIN");
     }
 
     await resetFailedMailboxes(tx, id);

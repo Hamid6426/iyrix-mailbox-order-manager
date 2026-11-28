@@ -1,12 +1,12 @@
 import { cookies } from "next/headers";
 
+import { getDb } from "@/db";
 import {
   createSessionToken,
   SESSION_COOKIE,
   SESSION_SECONDS,
-} from "@/auth/session";
-import { getDb } from "@/db";
-import { toErrorResponse } from "@/http/error-response";
+} from "@/lib/auth/session";
+import { toErrorResponse } from "@/lib/http/error-response";
 import { authenticate } from "@/services/auth-service";
 
 export async function POST(request: Request): Promise<Response> {

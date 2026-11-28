@@ -12,9 +12,9 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-import { PROVIDERS } from "../domain/order";
-import { ORDER_STATUSES } from "../domain/order-status";
-import { USER_ROLES } from "../domain/user";
+import { ORDER_STATUSES } from "@/lib/order-status";
+import { USER_ROLES } from "@/lib/user";
+import { PROVIDERS } from "@/schemas/order";
 
 export const userRole = pgEnum("user_role", USER_ROLES);
 export const provider = pgEnum("provider", PROVIDERS);

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { getCurrentUser } from "@/auth/current-user";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 export default function Home() {
   return (

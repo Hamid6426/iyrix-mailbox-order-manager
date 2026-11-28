@@ -1,5 +1,5 @@
-import type { Provider } from "@/domain/order";
-import type { OrderStatus } from "@/domain/order-status";
+import type { OrderStatus } from "@/lib/order-status";
+import type { Provider } from "@/schemas/order";
 
 export const STATUS_LABELS: Readonly<Record<OrderStatus, string>> = {
   PENDING: "Pending",

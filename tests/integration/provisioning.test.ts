@@ -5,20 +5,20 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 
-import { mailboxes, orderEvents, orders, users } from "../../src/db/schema";
-import type { CurrentUser } from "../../src/domain/user";
+import { mailboxes, orderEvents, orders, users } from "@/db/schema";
 import {
-  ProviderError,
+  createProviderError,
   type ProviderRegistry,
-} from "../../src/providers/mailbox-provider";
-import { retryOrder } from "../../src/services/admin-order-service";
-import { createOrder } from "../../src/services/order-service";
+} from "@/lib/providers/mailbox-provider";
+import type { CurrentUser } from "@/lib/user";
+import { retryOrder } from "@/services/admin-order-service";
+import { createOrder } from "@/services/order-service";
 import {
   claimNextOrder,
   processNextOrder,
   provisionClaimedOrder,
-} from "../../src/services/provisioning-service";
-import { getTestDbCredentials } from "./test-database";
+} from "@/services/provisioning-service";
+import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());
 const db = drizzle({ client: pool });
@@ -34,7 +34,7 @@ function fakeProviders(
   const create = async (address: string) => {
     calls.push(address);
     await sleep(delayMs);
-    if (fails(address)) throw new ProviderError("Refused.");
+    if (fails(address)) throw createProviderError("Refused.");
     return { externalId: `id-${address}` };
   };
   const providers: ProviderRegistry = {

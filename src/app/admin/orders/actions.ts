@@ -2,10 +2,10 @@
 
 import { refresh } from "next/cache";
 
-import { requireAdminPage } from "@/auth/current-user";
 import { getDb } from "@/db";
-import { orderIdSchema } from "@/domain/admin-orders";
-import { DomainError } from "@/domain/errors";
+import { requireAdminPage } from "@/lib/auth/current-user";
+import { isDomainError } from "@/lib/errors";
+import { orderIdSchema } from "@/schemas/admin-orders";
 import { retryOrder } from "@/services/admin-order-service";
 
 export type RetryOrderState = {
@@ -25,7 +25,7 @@ export async function retryOrderAction(
   try {
     await retryOrder(getDb(), user, orderId.data);
   } catch (error) {
-    if (error instanceof DomainError) {
+    if (isDomainError(error)) {
       return { error: error.message };
     }
     throw error;

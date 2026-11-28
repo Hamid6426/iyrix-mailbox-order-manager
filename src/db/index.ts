@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
-import { getDbCredentials } from "./env";
+import { getDbCredentials } from "@/db/env";
 
 function createDb() {
   return drizzle({ client: new Pool(getDbCredentials()) });
