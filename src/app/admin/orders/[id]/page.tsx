@@ -9,8 +9,12 @@ import { NotFoundError } from "@/domain/errors";
 import { canTransition } from "@/domain/order-status";
 import { getOrderDetail } from "@/services/admin-order-service";
 
-import { formatDateTime, PROVIDER_LABELS, STATUS_LABELS } from "../../format";
-import { StatusBadge } from "../../status-badge";
+import {
+  formatDateTime,
+  PROVIDER_LABELS,
+  STATUS_LABELS,
+} from "@/components/format";
+import { StatusBadge } from "@/components/status-badge";
 import { RetryButton } from "../retry-button";
 
 export const metadata: Metadata = {

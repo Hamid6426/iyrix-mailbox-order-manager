@@ -12,8 +12,12 @@ import { PROVIDERS } from "@/domain/order";
 import { canTransition, ORDER_STATUSES } from "@/domain/order-status";
 import { listOrders } from "@/services/admin-order-service";
 
-import { formatDateTime, PROVIDER_LABELS, STATUS_LABELS } from "../format";
-import { StatusBadge } from "../status-badge";
+import {
+  formatDateTime,
+  PROVIDER_LABELS,
+  STATUS_LABELS,
+} from "@/components/format";
+import { StatusBadge } from "@/components/status-badge";
 import { RetryButton } from "./retry-button";
 
 export const metadata: Metadata = {

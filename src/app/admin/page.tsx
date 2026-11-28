@@ -7,7 +7,7 @@ import { getDb } from "@/db";
 import { ORDER_STATUSES } from "@/domain/order-status";
 import { getOrderStatusCounts } from "@/services/admin-order-service";
 
-import { STATUS_LABELS } from "./format";
+import { STATUS_LABELS } from "@/components/format";
 
 export const metadata: Metadata = {
   title: "Dashboard",
