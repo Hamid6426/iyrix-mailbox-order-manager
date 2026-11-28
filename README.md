@@ -1,6 +1,6 @@
 # Mailbox Order Manager
 
-**Demo video:** TODO add link
+**Demo video:** coming soon
 
 An internal tool for ordering pre-warmed Google and Microsoft mailboxes. Next.js, PostgreSQL, Drizzle and a background worker.
 
