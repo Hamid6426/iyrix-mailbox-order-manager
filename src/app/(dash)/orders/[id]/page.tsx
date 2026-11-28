@@ -1,13 +1,17 @@
+import {
+  Card,
+  DataList,
+  Flex,
+  Heading,
+  Link as RadixLink,
+  Table,
+  Text,
+} from "@radix-ui/themes";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { type PropsWithChildren, Suspense } from "react";
-
-import { requireCustomerPage } from "@/lib/auth/current-user";
-import { getDb } from "@/db";
-import { isErrorCode } from "@/lib/errors";
-import type { Actor } from "@/lib/order-status";
-import { getCustomerOrder } from "@/services/customer-order-service";
+import { Suspense } from "react";
 
 import {
   formatDateTime,
@@ -15,6 +19,11 @@ import {
   STATUS_LABELS,
 } from "@/components/format";
 import { StatusBadge } from "@/components/status-badge";
+import { getDb } from "@/db";
+import { requireCustomerPage } from "@/lib/auth/current-user";
+import { isErrorCode } from "@/lib/errors";
+import type { Actor } from "@/lib/order-status";
+import { getCustomerOrder } from "@/services/customer-order-service";
 
 export const metadata: Metadata = {
   title: "Order details",
@@ -26,23 +35,27 @@ const ACTOR_LABELS: Readonly<Record<Actor, string>> = {
   WORKER: "System",
 };
 
-const tableWrapperClass =
-  "overflow-x-auto rounded-md border border-foreground/20";
-const cellClass = "px-3 py-2 align-top";
-
 export default function OrderPage({ params }: PageProps<"/orders/[id]">) {
   return (
-    <div className="space-y-6">
-      <Link
-        href="/orders"
-        className="text-sm font-medium underline underline-offset-2"
+    <Flex direction="column" gap="6">
+      <div>
+        <RadixLink asChild size="2" weight="medium">
+          <Link href="/orders" className="inline-flex items-center gap-1.5">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to orders
+          </Link>
+        </RadixLink>
+      </div>
+      <Suspense
+        fallback={
+          <Text size="2" color="gray">
+            Loading order...
+          </Text>
+        }
       >
-        Back to orders
-      </Link>
-      <Suspense fallback={<p>Loading order...</p>}>
         <OrderDetail params={params} />
       </Suspense>
-    </div>
+    </Flex>
   );
 }
 
@@ -64,109 +77,112 @@ async function OrderDetail({
   }
 
   return (
-    <div className="space-y-8">
-      <section className="space-y-4">
-        <h1 className="text-2xl font-semibold break-all">{order.domain}</h1>
-        <dl className="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
-          <Fact label="Order ID">{order.id}</Fact>
-          <Fact label="Provider">{PROVIDER_LABELS[order.provider]}</Fact>
-          <Fact label="Mailboxes">{order.mailboxCount}</Fact>
-          <Fact label="Status">
-            <StatusBadge status={order.status} />
-          </Fact>
-          <Fact label="Created">{formatDateTime(order.createdAt)}</Fact>
-          <Fact label="Updated">{formatDateTime(order.updatedAt)}</Fact>
-        </dl>
-      </section>
+    <Flex direction="column" gap="6">
+      <Card size="3">
+        <Flex direction="column" gap="4">
+          <Heading as="h1" size="6" className="break-all">
+            {order.domain}
+          </Heading>
+          <DataList.Root size="2">
+            <DataList.Item>
+              <DataList.Label minWidth="100px">Order ID</DataList.Label>
+              <DataList.Value className="break-all">{order.id}</DataList.Value>
+            </DataList.Item>
+            <DataList.Item>
+              <DataList.Label minWidth="100px">Provider</DataList.Label>
+              <DataList.Value>{PROVIDER_LABELS[order.provider]}</DataList.Value>
+            </DataList.Item>
+            <DataList.Item>
+              <DataList.Label minWidth="100px">Mailboxes</DataList.Label>
+              <DataList.Value>{order.mailboxCount}</DataList.Value>
+            </DataList.Item>
+            <DataList.Item>
+              <DataList.Label minWidth="100px">Status</DataList.Label>
+              <DataList.Value>
+                <StatusBadge status={order.status} />
+              </DataList.Value>
+            </DataList.Item>
+            <DataList.Item>
+              <DataList.Label minWidth="100px">Created</DataList.Label>
+              <DataList.Value>{formatDateTime(order.createdAt)}</DataList.Value>
+            </DataList.Item>
+            <DataList.Item>
+              <DataList.Label minWidth="100px">Updated</DataList.Label>
+              <DataList.Value>{formatDateTime(order.updatedAt)}</DataList.Value>
+            </DataList.Item>
+          </DataList.Root>
+        </Flex>
+      </Card>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Mailboxes</h2>
+      <Flex direction="column" gap="3">
+        <Heading as="h2" size="4">
+          Mailboxes
+        </Heading>
         {order.mailboxes.length === 0 ? (
-          <p className="text-sm">No mailboxes.</p>
+          <Text size="2" color="gray">
+            No mailboxes.
+          </Text>
         ) : (
-          <div className={tableWrapperClass}>
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-foreground/20">
-                <tr>
-                  <th scope="col" className={cellClass}>
-                    Address
-                  </th>
-                  <th scope="col" className={cellClass}>
-                    Status
-                  </th>
-                  <th scope="col" className={cellClass}>
-                    Error
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-foreground/10">
-                {order.mailboxes.map((mailbox) => (
-                  <tr key={mailbox.id}>
-                    <td className={cellClass}>{mailbox.address}</td>
-                    <td className={cellClass}>
-                      <StatusBadge status={mailbox.status} />
-                    </td>
-                    <td className={cellClass}>{mailbox.error ?? "None"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table.Root variant="surface">
+            <Table.Header>
+              <Table.Row>
+                <Table.ColumnHeaderCell>Address</Table.ColumnHeaderCell>
+                <Table.ColumnHeaderCell>Status</Table.ColumnHeaderCell>
+                <Table.ColumnHeaderCell>Error</Table.ColumnHeaderCell>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              {order.mailboxes.map((mailbox) => (
+                <Table.Row key={mailbox.id}>
+                  <Table.RowHeaderCell>{mailbox.address}</Table.RowHeaderCell>
+                  <Table.Cell>
+                    <StatusBadge status={mailbox.status} />
+                  </Table.Cell>
+                  <Table.Cell>{mailbox.error ?? "None"}</Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table.Root>
         )}
-      </section>
+      </Flex>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Audit log</h2>
+      <Flex direction="column" gap="3">
+        <Heading as="h2" size="4">
+          Audit log
+        </Heading>
         {order.events.length === 0 ? (
-          <p className="text-sm">No events yet.</p>
+          <Text size="2" color="gray">
+            No events yet.
+          </Text>
         ) : (
-          <div className={tableWrapperClass}>
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-foreground/20">
-                <tr>
-                  <th scope="col" className={cellClass}>
-                    Time
-                  </th>
-                  <th scope="col" className={cellClass}>
-                    Change
-                  </th>
-                  <th scope="col" className={cellClass}>
-                    By
-                  </th>
-                  <th scope="col" className={cellClass}>
-                    Message
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-foreground/10">
-                {order.events.map((event) => (
-                  <tr key={event.id}>
-                    <td className={`${cellClass} whitespace-nowrap`}>
-                      {formatDateTime(event.createdAt)}
-                    </td>
-                    <td className={cellClass}>
-                      {event.fromStatus
-                        ? `${STATUS_LABELS[event.fromStatus]} to ${STATUS_LABELS[event.toStatus]}`
-                        : `Created as ${STATUS_LABELS[event.toStatus]}`}
-                    </td>
-                    <td className={cellClass}>{ACTOR_LABELS[event.actor]}</td>
-                    <td className={cellClass}>{event.message ?? "None"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table.Root variant="surface">
+            <Table.Header>
+              <Table.Row>
+                <Table.ColumnHeaderCell>Time</Table.ColumnHeaderCell>
+                <Table.ColumnHeaderCell>Change</Table.ColumnHeaderCell>
+                <Table.ColumnHeaderCell>By</Table.ColumnHeaderCell>
+                <Table.ColumnHeaderCell>Message</Table.ColumnHeaderCell>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              {order.events.map((event) => (
+                <Table.Row key={event.id}>
+                  <Table.Cell className="whitespace-nowrap">
+                    {formatDateTime(event.createdAt)}
+                  </Table.Cell>
+                  <Table.Cell>
+                    {event.fromStatus
+                      ? `${STATUS_LABELS[event.fromStatus]} to ${STATUS_LABELS[event.toStatus]}`
+                      : `Created as ${STATUS_LABELS[event.toStatus]}`}
+                  </Table.Cell>
+                  <Table.Cell>{ACTOR_LABELS[event.actor]}</Table.Cell>
+                  <Table.Cell>{event.message ?? "None"}</Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table.Root>
         )}
-      </section>
-    </div>
-  );
-}
-
-function Fact({ label, children }: PropsWithChildren<{ label: string }>) {
-  return (
-    <div className="space-y-1">
-      <dt className="font-medium text-foreground/60">{label}</dt>
-      <dd className="break-all">{children}</dd>
-    </div>
+      </Flex>
+    </Flex>
   );
 }

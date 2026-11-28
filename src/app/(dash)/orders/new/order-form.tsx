@@ -1,5 +1,14 @@
 "use client";
 
+import {
+  Button,
+  Callout,
+  Flex,
+  Select,
+  Text,
+  TextField,
+} from "@radix-ui/themes";
+import { AlertCircle } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
 import {
   startTransition,
@@ -14,9 +23,6 @@ import { PROVIDER_LABELS } from "@/components/format";
 import { MAX_MAILBOXES, MIN_MAILBOXES, PROVIDERS } from "@/schemas/order";
 
 import { createOrderAction, type CreateOrderState } from "./actions";
-
-const inputClass =
-  "w-full rounded-md border border-foreground/20 bg-background px-3 py-2 aria-invalid:border-red-500";
 
 const initialState: CreateOrderState = {};
 
@@ -96,85 +102,98 @@ export function OrderForm() {
 
   return (
     // method="post" keeps the values out of the URL if scripts have not run.
-    <form method="post" onSubmit={handleSubmit} className="space-y-4">
-      {state.error && (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-          {state.error}
-        </p>
-      )}
-
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">Domain</span>
-        <input
-          className={inputClass}
-          type="text"
-          name="domain"
-          value={values.domain}
-          onChange={(event) => setValue("domain", event.target.value)}
-          placeholder="example.com"
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          required
-          aria-invalid={Boolean(domainError)}
-        />
-        {domainError && (
-          <span className="block text-sm text-red-600 dark:text-red-400">
-            {domainError}
-          </span>
+    <form method="post" onSubmit={handleSubmit}>
+      <Flex direction="column" gap="4">
+        {state.error && (
+          <Callout.Root color="red" role="alert" size="1">
+            <Callout.Icon>
+              <AlertCircle className="h-4 w-4" aria-hidden="true" />
+            </Callout.Icon>
+            <Callout.Text>{state.error}</Callout.Text>
+          </Callout.Root>
         )}
-      </label>
 
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">Provider</span>
-        <select
-          className={inputClass}
-          name="provider"
-          value={values.provider}
-          onChange={(event) => setValue("provider", event.target.value)}
-          aria-invalid={Boolean(providerError)}
-        >
-          {PROVIDERS.map((provider) => (
-            <option key={provider} value={provider}>
-              {PROVIDER_LABELS[provider]}
-            </option>
-          ))}
-        </select>
-        {providerError && (
-          <span className="block text-sm text-red-600 dark:text-red-400">
-            {providerError}
-          </span>
-        )}
-      </label>
+        <Flex direction="column" gap="1" asChild>
+          <label>
+            <Text size="2" weight="medium">
+              Domain
+            </Text>
+            <TextField.Root
+              type="text"
+              name="domain"
+              value={values.domain}
+              onChange={(event) => setValue("domain", event.target.value)}
+              placeholder="example.com"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              required
+              aria-invalid={Boolean(domainError)}
+            />
+            {domainError && (
+              <Text size="2" color="red">
+                {domainError}
+              </Text>
+            )}
+          </label>
+        </Flex>
 
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">Mailbox count</span>
-        <input
-          className={inputClass}
-          type="number"
-          name="mailboxCount"
-          value={values.mailboxCount}
-          onChange={(event) => setValue("mailboxCount", event.target.value)}
-          min={MIN_MAILBOXES}
-          max={MAX_MAILBOXES}
-          step={1}
-          required
-          aria-invalid={Boolean(mailboxCountError)}
-        />
-        {mailboxCountError && (
-          <span className="block text-sm text-red-600 dark:text-red-400">
-            {mailboxCountError}
-          </span>
-        )}
-      </label>
+        <Flex direction="column" gap="1">
+          <Text as="label" htmlFor="provider-select" size="2" weight="medium">
+            Provider
+          </Text>
+          <Select.Root
+            name="provider"
+            value={values.provider}
+            onValueChange={(value) => setValue("provider", value)}
+          >
+            <Select.Trigger
+              id="provider-select"
+              aria-invalid={Boolean(providerError)}
+            />
+            <Select.Content>
+              {PROVIDERS.map((provider) => (
+                <Select.Item key={provider} value={provider}>
+                  {PROVIDER_LABELS[provider]}
+                </Select.Item>
+              ))}
+            </Select.Content>
+          </Select.Root>
+          {providerError && (
+            <Text size="2" color="red">
+              {providerError}
+            </Text>
+          )}
+        </Flex>
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded-md bg-foreground px-3 py-2 font-medium text-background disabled:opacity-50"
-      >
-        {pending ? "Creating order..." : "Create order"}
-      </button>
+        <Flex direction="column" gap="1" asChild>
+          <label>
+            <Text size="2" weight="medium">
+              Mailbox count
+            </Text>
+            <TextField.Root
+              type="number"
+              name="mailboxCount"
+              value={values.mailboxCount}
+              onChange={(event) => setValue("mailboxCount", event.target.value)}
+              min={MIN_MAILBOXES}
+              max={MAX_MAILBOXES}
+              step={1}
+              required
+              aria-invalid={Boolean(mailboxCountError)}
+            />
+            {mailboxCountError && (
+              <Text size="2" color="red">
+                {mailboxCountError}
+              </Text>
+            )}
+          </label>
+        </Flex>
+
+        <Button type="submit" disabled={pending} size="3" className="w-full">
+          {pending ? "Creating order..." : "Create order"}
+        </Button>
+      </Flex>
     </form>
   );
 }

@@ -1,3 +1,4 @@
+import { Box } from "@radix-ui/themes";
 import { Suspense } from "react";
 
 import { CustomerSidebar, CustomerSidebarFallback } from "./customer-sidebar";
@@ -10,7 +11,9 @@ export default function CustomerLayout({ children }: LayoutProps<"/">) {
       <Suspense fallback={<CustomerSidebarFallback />}>
         <CustomerSidebar />
       </Suspense>
-      <main className="min-w-0 flex-1 p-6">{children}</main>
+      <Box asChild flexGrow="1" minWidth="0" p="6">
+        <main>{children}</main>
+      </Box>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Box, Card, Flex, Heading, Text } from "@radix-ui/themes";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -11,12 +12,24 @@ export const metadata: Metadata = {
 
 export default function NewOrderPage() {
   return (
-    <div className="max-w-md space-y-6">
-      <h1 className="text-2xl font-semibold">New order</h1>
-      <Suspense fallback={<p>Loading form...</p>}>
-        <CustomerOrderForm />
-      </Suspense>
-    </div>
+    <Box maxWidth="480px">
+      <Flex direction="column" gap="5">
+        <Heading as="h1" size="6">
+          New order
+        </Heading>
+        <Card size="4">
+          <Suspense
+            fallback={
+              <Text size="2" color="gray">
+                Loading form...
+              </Text>
+            }
+          >
+            <CustomerOrderForm />
+          </Suspense>
+        </Card>
+      </Flex>
+    </Box>
   );
 }
 

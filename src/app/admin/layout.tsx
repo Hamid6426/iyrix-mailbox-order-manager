@@ -1,3 +1,4 @@
+import { Box, Flex } from "@radix-ui/themes";
 import { Suspense } from "react";
 
 import {
@@ -8,12 +9,18 @@ import {
 // No session check here: each page and action checks it before reading data.
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div className="flex flex-1 flex-col md:flex-row">
+    <Flex
+      direction={{ initial: "column", md: "row" }}
+      flexGrow="1"
+      className="min-h-screen bg-gray-50"
+    >
       {/* usePathname suspends on routes with unknown params, such as [id]. */}
       <Suspense fallback={<DashboardSidebarFallback />}>
         <DashboardSidebar />
       </Suspense>
-      <main className="min-w-0 flex-1 p-6">{children}</main>
-    </div>
+      <Box asChild flexGrow="1" minWidth="0" p="6">
+        <main>{children}</main>
+      </Box>
+    </Flex>
   );
 }

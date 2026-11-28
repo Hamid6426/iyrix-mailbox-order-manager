@@ -1,5 +1,7 @@
 "use client";
 
+import { Button, Callout, Flex } from "@radix-ui/themes";
+import { AlertCircle, RotateCw } from "lucide-react";
 import { useActionState } from "react";
 
 import { retryOrderAction, type RetryOrderState } from "./actions";
@@ -13,20 +15,25 @@ export function RetryButton({ orderId }: { orderId: string }) {
   );
 
   return (
-    <form action={formAction} className="space-y-1">
-      <input type="hidden" name="orderId" value={orderId} />
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-md border border-foreground/20 px-3 py-1 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50"
-      >
-        {pending ? "Retrying..." : "Retry"}
-      </button>
-      {state.error && (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-          {state.error}
-        </p>
-      )}
+    <form action={formAction}>
+      <Flex direction="column" gap="1" align="start">
+        <input type="hidden" name="orderId" value={orderId} />
+        <Button type="submit" variant="outline" size="1" disabled={pending}>
+          <RotateCw
+            className={pending ? "h-3.5 w-3.5 animate-spin" : "h-3.5 w-3.5"}
+            aria-hidden="true"
+          />
+          {pending ? "Retrying..." : "Retry"}
+        </Button>
+        {state.error && (
+          <Callout.Root color="red" size="1" role="alert">
+            <Callout.Icon>
+              <AlertCircle className="h-4 w-4" aria-hidden="true" />
+            </Callout.Icon>
+            <Callout.Text>{state.error}</Callout.Text>
+          </Callout.Root>
+        )}
+      </Flex>
     </form>
   );
 }

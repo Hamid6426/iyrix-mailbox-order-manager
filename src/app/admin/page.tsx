@@ -1,13 +1,13 @@
+import { Card, Flex, Grid, Heading, Text } from "@radix-ui/themes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { requireAdminPage } from "@/lib/auth/current-user";
+import { STATUS_LABELS } from "@/components/format";
 import { getDb } from "@/db";
+import { requireAdminPage } from "@/lib/auth/current-user";
 import { ORDER_STATUSES } from "@/lib/order-status";
 import { getOrderStatusCounts } from "@/services/admin-order-service";
-
-import { STATUS_LABELS } from "@/components/format";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -15,12 +15,20 @@ export const metadata: Metadata = {
 
 export default function DashboardPage() {
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
-      <Suspense fallback={<p>Loading order counts...</p>}>
+    <Flex direction="column" gap="6">
+      <Heading size="6" as="h1">
+        Dashboard
+      </Heading>
+      <Suspense
+        fallback={
+          <Text size="2" color="gray" as="p">
+            Loading order counts...
+          </Text>
+        }
+      >
         <StatusCounts />
       </Suspense>
-    </div>
+    </Flex>
   );
 }
 
@@ -29,22 +37,28 @@ async function StatusCounts() {
   const counts = await getOrderStatusCounts(getDb(), user);
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {ORDER_STATUSES.map((status) => (
-        <li key={status}>
-          <Link
-            href={`/admin/orders?status=${status}`}
-            className="block space-y-2 rounded-md border border-foreground/20 p-4 hover:bg-foreground/5"
-          >
-            <span className="block text-sm font-medium">
-              {STATUS_LABELS[status]}
-            </span>
-            <span className="block text-3xl font-semibold">
-              {counts[status]}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <Grid columns={{ initial: "1", sm: "2", lg: "4" }} gap="4" asChild>
+      <ul>
+        {ORDER_STATUSES.map((status) => (
+          <li key={status}>
+            <Card asChild>
+              <Link
+                href={`/admin/orders?status=${status}`}
+                className="block transition-colors hover:bg-gray-50"
+              >
+                <Flex direction="column" gap="2">
+                  <Text size="2" weight="medium" color="gray">
+                    {STATUS_LABELS[status]}
+                  </Text>
+                  <Text size="7" weight="bold">
+                    {counts[status]}
+                  </Text>
+                </Flex>
+              </Link>
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </Grid>
   );
 }

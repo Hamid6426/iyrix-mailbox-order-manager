@@ -1,13 +1,12 @@
 "use client";
 
+import { Button, Callout, Flex, Text, TextField } from "@radix-ui/themes";
+import { AlertCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 
-import type { CurrentUser } from "@/lib/user";
 import type { ErrorBody } from "@/lib/http/error-response";
-
-const inputClass =
-  "w-full rounded-md border border-foreground/20 bg-transparent px-3 py-2 aria-invalid:border-red-500";
+import type { CurrentUser } from "@/lib/user";
 
 export function LoginForm() {
   const router = useRouter();
@@ -51,55 +50,62 @@ export function LoginForm() {
 
   return (
     // method="post" keeps the password out of the URL if scripts have not run.
-    <form method="post" onSubmit={handleSubmit} className="space-y-4">
-      {error && (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-          {error.message}
-        </p>
-      )}
-
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">Email</span>
-        <input
-          className={inputClass}
-          type="email"
-          name="email"
-          autoComplete="username"
-          required
-          aria-invalid={Boolean(emailError)}
-        />
-        {emailError && (
-          <span className="block text-sm text-red-600 dark:text-red-400">
-            {emailError}
-          </span>
+    <form method="post" onSubmit={handleSubmit}>
+      <Flex direction="column" gap="4">
+        {error && (
+          <Callout.Root color="red" role="alert" size="1">
+            <Callout.Icon>
+              <AlertCircle className="h-4 w-4" aria-hidden="true" />
+            </Callout.Icon>
+            <Callout.Text>{error.message}</Callout.Text>
+          </Callout.Root>
         )}
-      </label>
 
-      <label className="block space-y-1">
-        <span className="text-sm font-medium">Password</span>
-        <input
-          className={inputClass}
-          type="password"
-          name="password"
-          autoComplete="current-password"
-          required
-          maxLength={200}
-          aria-invalid={Boolean(passwordError)}
-        />
-        {passwordError && (
-          <span className="block text-sm text-red-600 dark:text-red-400">
-            {passwordError}
-          </span>
-        )}
-      </label>
+        <Flex direction="column" gap="1" asChild>
+          <label>
+            <Text size="2" weight="medium">
+              Email
+            </Text>
+            <TextField.Root
+              type="email"
+              name="email"
+              autoComplete="username"
+              required
+              aria-invalid={Boolean(emailError)}
+            />
+            {emailError && (
+              <Text size="2" color="red">
+                {emailError}
+              </Text>
+            )}
+          </label>
+        </Flex>
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded-md bg-foreground px-3 py-2 font-medium text-background disabled:opacity-50"
-      >
-        {pending ? "Signing in..." : "Sign in"}
-      </button>
+        <Flex direction="column" gap="1" asChild>
+          <label>
+            <Text size="2" weight="medium">
+              Password
+            </Text>
+            <TextField.Root
+              type="password"
+              name="password"
+              autoComplete="current-password"
+              required
+              maxLength={200}
+              aria-invalid={Boolean(passwordError)}
+            />
+            {passwordError && (
+              <Text size="2" color="red">
+                {passwordError}
+              </Text>
+            )}
+          </label>
+        </Flex>
+
+        <Button type="submit" disabled={pending} size="3" className="w-full">
+          {pending ? "Signing in..." : "Sign in"}
+        </Button>
+      </Flex>
     </form>
   );
 }

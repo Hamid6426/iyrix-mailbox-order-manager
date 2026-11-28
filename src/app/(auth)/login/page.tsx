@@ -1,3 +1,4 @@
+import { Box, Card, Flex, Heading } from "@radix-ui/themes";
 import type { Metadata } from "next";
 
 import { LoginForm } from "./login-form";
@@ -8,11 +9,17 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="flex flex-1 items-center justify-center p-6">
-      <div className="w-full max-w-sm space-y-6">
-        <h1 className="text-2xl font-semibold">Sign in</h1>
-        <LoginForm />
-      </div>
-    </main>
+    <Flex align="center" justify="center" flexGrow="1" p="6">
+      <Box width="100%" maxWidth="400px">
+        <Card size="4">
+          <Flex direction="column" gap="5">
+            <Heading as="h1" size="6">
+              Sign in
+            </Heading>
+            <LoginForm />
+          </Flex>
+        </Card>
+      </Box>
+    </Flex>
   );
 }

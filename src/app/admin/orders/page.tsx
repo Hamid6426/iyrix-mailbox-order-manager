@@ -1,16 +1,7 @@
+import { Button, Card, Flex, Heading, Table, Text } from "@radix-ui/themes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-
-import { requireAdminPage } from "@/lib/auth/current-user";
-import { getDb } from "@/db";
-import {
-  type OrderListQuery,
-  orderListPageQuerySchema,
-} from "@/schemas/admin-orders";
-import { PROVIDERS } from "@/schemas/order";
-import { canTransition, ORDER_STATUSES } from "@/lib/order-status";
-import { listOrders } from "@/services/admin-order-service";
 
 import {
   formatDateTime,
@@ -18,6 +9,15 @@ import {
   STATUS_LABELS,
 } from "@/components/format";
 import { StatusBadge } from "@/components/status-badge";
+import { getDb } from "@/db";
+import { requireAdminPage } from "@/lib/auth/current-user";
+import { canTransition, ORDER_STATUSES } from "@/lib/order-status";
+import {
+  type OrderListQuery,
+  orderListPageQuerySchema,
+} from "@/schemas/admin-orders";
+import { PROVIDERS } from "@/schemas/order";
+import { listOrders } from "@/services/admin-order-service";
 import { RetryButton } from "./retry-button";
 
 export const metadata: Metadata = {
@@ -25,21 +25,26 @@ export const metadata: Metadata = {
 };
 
 const selectClass =
-  "block rounded-md border border-foreground/20 bg-background px-3 py-2";
-const cellClass = "px-3 py-2 align-top";
-const pageLinkClass =
-  "rounded-md border border-foreground/20 px-3 py-1 font-medium hover:bg-foreground/5";
+  "block rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 shadow-xs focus:border-indigo-500 focus:outline-none";
 
 export default function OrdersPage({
   searchParams,
 }: PageProps<"/admin/orders">) {
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Orders</h1>
-      <Suspense fallback={<p>Loading orders...</p>}>
+    <Flex direction="column" gap="6">
+      <Heading size="6" as="h1">
+        Orders
+      </Heading>
+      <Suspense
+        fallback={
+          <Text size="2" color="gray" as="p">
+            Loading orders...
+          </Text>
+        }
+      >
         <OrderList searchParams={searchParams} />
       </Suspense>
-    </div>
+    </Flex>
   );
 }
 
@@ -67,151 +72,138 @@ async function OrderList({
   );
 
   return (
-    <div className="space-y-4">
+    <Flex direction="column" gap="4">
       {/* The key resets the selects when a link changes the filters. */}
-      <form
-        key={`${query.status}-${query.provider}`}
-        method="get"
-        action="/admin/orders"
-        className="flex flex-wrap items-end gap-4"
-      >
-        <label className="space-y-1">
-          <span className="block text-sm font-medium">Status</span>
-          <select
-            name="status"
-            defaultValue={query.status ?? ""}
-            className={selectClass}
-          >
-            <option value="">All</option>
-            {ORDER_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {STATUS_LABELS[status]}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="space-y-1">
-          <span className="block text-sm font-medium">Provider</span>
-          <select
-            name="provider"
-            defaultValue={query.provider ?? ""}
-            className={selectClass}
-          >
-            <option value="">All</option>
-            {PROVIDERS.map((provider) => (
-              <option key={provider} value={provider}>
-                {PROVIDER_LABELS[provider]}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <button
-          type="submit"
-          className="rounded-md bg-foreground px-4 py-2 font-medium text-background"
+      <Flex asChild wrap="wrap" align="end" gap="4">
+        <form
+          key={`${query.status}-${query.provider}`}
+          method="get"
+          action="/admin/orders"
         >
-          Apply
-        </button>
-      </form>
+          <label className="space-y-1">
+            <Text size="2" weight="medium" as="span" className="block">
+              Status
+            </Text>
+            <select
+              name="status"
+              defaultValue={query.status ?? ""}
+              className={selectClass}
+            >
+              <option value="">All</option>
+              {ORDER_STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {STATUS_LABELS[status]}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <Text size="2" weight="medium" as="span" className="block">
+              Provider
+            </Text>
+            <select
+              name="provider"
+              defaultValue={query.provider ?? ""}
+              className={selectClass}
+            >
+              <option value="">All</option>
+              {PROVIDERS.map((provider) => (
+                <option key={provider} value={provider}>
+                  {PROVIDER_LABELS[provider]}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <Button type="submit" size="2">
+            Apply
+          </Button>
+        </form>
+      </Flex>
 
       {orders.length === 0 ? (
-        <p className="rounded-md border border-foreground/20 p-6 text-center text-sm">
-          {total === 0 ? "No orders found." : "No orders on this page."}
-        </p>
+        <Card>
+          <Text size="2" color="gray" align="center" as="p" className="py-4">
+            {total === 0 ? "No orders found." : "No orders on this page."}
+          </Text>
+        </Card>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-foreground/20">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-foreground/20">
-              <tr>
-                <th scope="col" className={cellClass}>
-                  Domain
-                </th>
-                <th scope="col" className={cellClass}>
-                  Customer
-                </th>
-                <th scope="col" className={cellClass}>
-                  Provider
-                </th>
-                <th scope="col" className={cellClass}>
-                  Mailboxes
-                </th>
-                <th scope="col" className={cellClass}>
-                  Status
-                </th>
-                <th scope="col" className={cellClass}>
-                  Created
-                </th>
-                <th scope="col" className={cellClass}>
-                  <span className="sr-only">Actions</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-foreground/10">
-              {orders.map((order) => (
-                <tr key={order.id}>
-                  <td className={cellClass}>
-                    <Link
-                      href={`/admin/orders/${order.id}`}
-                      className="font-medium underline underline-offset-2"
-                    >
-                      {order.domain}
-                    </Link>
-                  </td>
-                  <td className={cellClass}>{order.customerEmail}</td>
-                  <td className={cellClass}>
-                    {PROVIDER_LABELS[order.provider]}
-                  </td>
-                  <td className={cellClass}>{order.mailboxCount}</td>
-                  <td className={cellClass}>
-                    <StatusBadge status={order.status} />
-                  </td>
-                  <td className={`${cellClass} whitespace-nowrap`}>
-                    {formatDateTime(order.createdAt)}
-                  </td>
-                  <td className={cellClass}>
-                    {canTransition(order.status, "PENDING", "ADMIN") && (
-                      <RetryButton orderId={order.id} />
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table.Root variant="surface">
+          <Table.Header>
+            <Table.Row>
+              <Table.ColumnHeaderCell>Domain</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell>Customer</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell>Provider</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell>Mailboxes</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell>Status</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell>Created</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell>
+                <span className="sr-only">Actions</span>
+              </Table.ColumnHeaderCell>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            {orders.map((order) => (
+              <Table.Row key={order.id}>
+                <Table.Cell>
+                  <Link
+                    href={`/admin/orders/${order.id}`}
+                    className="font-medium text-indigo-600 underline underline-offset-2 hover:text-indigo-800"
+                  >
+                    {order.domain}
+                  </Link>
+                </Table.Cell>
+                <Table.Cell>{order.customerEmail}</Table.Cell>
+                <Table.Cell>{PROVIDER_LABELS[order.provider]}</Table.Cell>
+                <Table.Cell>{order.mailboxCount}</Table.Cell>
+                <Table.Cell>
+                  <StatusBadge status={order.status} />
+                </Table.Cell>
+                <Table.Cell className="whitespace-nowrap">
+                  {formatDateTime(order.createdAt)}
+                </Table.Cell>
+                <Table.Cell>
+                  {canTransition(order.status, "PENDING", "ADMIN") && (
+                    <RetryButton orderId={order.id} />
+                  )}
+                </Table.Cell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table.Root>
       )}
 
-      <nav
-        aria-label="Pagination"
-        className="flex flex-wrap items-center justify-between gap-4 text-sm"
-      >
-        <p>
-          Page {page} of {pageCount} ({total} {total === 1 ? "order" : "orders"}
-          )
-        </p>
-        <div className="flex gap-2">
-          {page > 1 && (
-            <Link
-              // From past the end, go straight back to the last page.
-              href={ordersHref({
-                ...query,
-                page: Math.min(page - 1, pageCount),
-              })}
-              className={pageLinkClass}
-            >
-              Previous
-            </Link>
-          )}
-          {page < pageCount && (
-            <Link
-              href={ordersHref({ ...query, page: page + 1 })}
-              className={pageLinkClass}
-            >
-              Next
-            </Link>
-          )}
-        </div>
-      </nav>
-    </div>
+      <Flex asChild wrap="wrap" align="center" justify="between" gap="4">
+        <nav aria-label="Pagination">
+          <Text size="2" color="gray" as="p">
+            Page {page} of {pageCount} ({total}{" "}
+            {total === 1 ? "order" : "orders"})
+          </Text>
+          <Flex gap="2">
+            {page > 1 && (
+              <Button asChild variant="outline" size="2">
+                <Link
+                  // From past the end, go straight back to the last page.
+                  href={ordersHref({
+                    ...query,
+                    page: Math.min(page - 1, pageCount),
+                  })}
+                >
+                  Previous
+                </Link>
+              </Button>
+            )}
+            {page < pageCount && (
+              <Button asChild variant="outline" size="2">
+                <Link href={ordersHref({ ...query, page: page + 1 })}>
+                  Next
+                </Link>
+              </Button>
+            )}
+          </Flex>
+        </nav>
+      </Flex>
+    </Flex>
   );
 }
