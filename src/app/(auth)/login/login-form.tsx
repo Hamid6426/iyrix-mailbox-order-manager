@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 
+import type { CurrentUser } from "@/domain/user";
 import type { ErrorBody } from "@/http/error-response";
 
 const inputClass =
@@ -30,9 +31,10 @@ export function LoginForm() {
         setError(body.error);
         return;
       }
+      const { user } = (await response.json()) as { user: CurrentUser };
       // Next.js keeps hidden pages alive, so clear the password.
       form.reset();
-      router.push("/");
+      router.push(user.role === "ADMIN" ? "/admin" : "/");
       router.refresh();
     } catch {
       setError({

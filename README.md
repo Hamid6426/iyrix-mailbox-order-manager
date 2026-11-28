@@ -65,6 +65,8 @@ curl -i http://localhost:3000/api/auth/login \
 
 ## Admin
 
+Sign in as the admin to open http://localhost:3000/admin: order counts, a filtered and paginated order list, order detail with mailboxes and audit log, and retry for failed orders.
+
 | Endpoint                            | What it does                                     |
 | ----------------------------------- | ------------------------------------------------ |
 | `GET /api/admin/orders`             | List orders. Query: `status`, `provider`, `page` |
