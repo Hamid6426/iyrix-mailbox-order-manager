@@ -8,7 +8,7 @@ flowchart LR
     App --> Services
     Worker --> Services
     Services --> Repositories --> DB[(PostgreSQL)]
-    Services --> Domain["Domain rules"]
+    Services --> Rules["Rules and schemas"]
     Worker --> Providers["Provider interface"]
     Providers --> Google["Google mock"]
     Providers --> Microsoft["Microsoft mock"]
@@ -20,25 +20,25 @@ The app and the worker are separate processes. They share the services and talk 
 
 ### 1. Layered code (service layer and repositories)
 
-- **Where:** `src/app`, `src/services`, `src/db/repositories`, `src/domain`.
+- **Where:** `src/app`, `src/services`, `src/repositories`, `src/lib`, `src/schemas`.
 - **Why:** pages, API routes, the worker and the tests all call the same services. Services own permissions and transactions. Repositories hold queries only. Services receive the database as an argument, so tests pass a test database.
 - **Rejected:** queries inside Server Components and route handlers. Less code at first, but rules get copied and cannot be tested without Next.js.
 
 ### 2. State machine
 
-- **Where:** `src/domain/order-status.ts`.
-- **Why:** one table lists every allowed move and who may make it. Anything else throws `InvalidTransitionError`. The test tries all 48 combinations of actor, start and end status. The UI asks the same table whether to show "Retry".
+- **Where:** `src/lib/order-status.ts`.
+- **Why:** one table lists every allowed move and who may make it. Anything else throws an `INVALID_TRANSITION` error. The test tries all 48 combinations of actor, start and end status. The UI asks the same table whether to show "Retry".
 - **Rejected:** `if` checks in each service. A new caller can easily skip one. A database trigger was also left out: it would hold a second copy of the rules.
 
 ### 3. Strategy (provider interface and registry)
 
-- **Where:** `src/providers/mailbox-provider.ts`, `google-provider.ts`, `microsoft-provider.ts`, `registry.ts`.
+- **Where:** `src/lib/providers/mailbox-provider.ts`, `google-provider.ts`, `microsoft-provider.ts`, `registry.ts`.
 - **Why:** the worker only knows `createMailbox(address)`. A real provider replaces a mock in the registry. Tests pass fake providers that record each call. The two mocks share their delay and failure behaviour in `mock-provider.ts`.
 - **Rejected:** a `switch` on the provider name inside the worker. Every new provider would change the worker.
 
 ### 4. Queue and worker on PostgreSQL
 
-- **Where:** `src/services/provisioning-service.ts`, `src/db/repositories/provisioning-repository.ts`, `src/worker/main.ts`.
+- **Where:** `src/services/provisioning-service.ts`, `src/repositories/provisioning-repository.ts`, `src/worker/main.ts`.
 - **How an order is never processed twice:**
 
 | Safeguard     | What it prevents                                                       |
@@ -55,7 +55,7 @@ The app and the worker are separate processes. They share the services and talk 
 
 ### 5. Idempotency key
 
-- **Where:** unique constraint on `(customer_id, idempotency_key)` in `src/db/schema.ts`, `src/services/order-service.ts`, `src/app/(customer)/orders/new/order-form.tsx`.
+- **Where:** unique constraint on `(customer_id, idempotency_key)` in `src/db/schema.ts`, `src/services/order-service.ts`, `src/app/(dash)/orders/new/order-form.tsx`.
 - **Why:** the database decides the winner, so parallel requests are safe. A repeat returns the first order. The same key with different details is rejected. The form keeps its key when a request fails, because the order may already exist.
 - **Rejected:** looking for an existing order before inserting. Two requests can both find nothing.
 
@@ -67,29 +67,29 @@ The app and the worker are separate processes. They share the services and talk 
 
 ### 7. Central error mapping
 
-- **Where:** `src/domain/errors.ts`, `src/http/error-response.ts`.
-- **Why:** expected failures carry a code and a safe message. One function maps codes to HTTP statuses, and a missing mapping is a type error. Unexpected errors return a generic 500 and are logged.
+- **Where:** `src/lib/errors.ts`, `src/lib/http/error-response.ts`.
+- **Why:** expected failures are `Error` values with a code and a safe message, made by factory functions and recognised by `isDomainError` and `isErrorCode`. One function maps codes to HTTP statuses, and a missing mapping is a type error. Unexpected errors return a generic 500 and are logged.
 - **Rejected:** building responses in each route. Formats drift apart and internal details leak.
 
 ### 8. Validation at the boundary
 
-- **Where:** zod schemas in `src/domain`, parsed inside services.
+- **Where:** zod schemas in `src/schemas`, parsed inside services.
 - **Why:** every caller gets the same rules, and the input type comes from the schema.
 - **Rejected:** validating only in the form. Anyone can call the server directly. Database checks back up the most important rules.
 
 ### 9. Session guard (data access layer)
 
-- **Where:** `src/auth/current-user.ts`, plus role checks inside services.
+- **Where:** `src/lib/auth/current-user.ts`, plus role checks inside services.
 - **Why:** each page, action and route checks the session before any query. Customer queries are also scoped by customer ID, so another customer's order looks missing.
 - **Rejected:** a guard only in the layout. Layouts do not run again on every navigation and do not protect actions.
 
 ## Security choices
 
-| Choice           | Where                         | Reason                                          | Rejected                                      |
-| ---------------- | ----------------------------- | ----------------------------------------------- | --------------------------------------------- |
-| scrypt passwords | `src/auth/password.ts`        | Built into Node                                 | A library with native code                    |
-| Signed cookie    | `src/auth/session.ts`         | No session table; `httpOnly`, 8 hours           | Database sessions, which can be revoked       |
-| Attempt limiter  | `src/auth/attempt-limiter.ts` | Slows password guessing, safe under parallelism | A database counter, needed for many instances |
+| Choice           | Where                             | Reason                                          | Rejected                                      |
+| ---------------- | --------------------------------- | ----------------------------------------------- | --------------------------------------------- |
+| scrypt passwords | `src/lib/auth/password.ts`        | Built into Node                                 | A library with native code                    |
+| Signed cookie    | `src/lib/auth/session.ts`         | No session table; `httpOnly`, 8 hours           | Database sessions, which can be revoked       |
+| Attempt limiter  | `src/lib/auth/attempt-limiter.ts` | Slows password guessing, safe under parallelism | A database counter, needed for many instances |
 
 ## Data model
 
