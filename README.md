@@ -63,6 +63,10 @@ curl -i http://localhost:3000/api/auth/login \
   -d '{"email":"admin@example.com","password":"admin-demo-123"}'
 ```
 
+## Customer
+
+Sign in as a customer to open http://localhost:3000/orders: your own orders, a form to create one, and each order's mailboxes and audit log. The pages do not refresh on their own, so reload to see progress. Sending the same form again creates one order, but reloading the page during a request and retyping the order can create a second one.
+
 ## Admin
 
 Sign in as the admin to open http://localhost:3000/admin: order counts, a filtered and paginated order list, order detail with mailboxes and audit log, and retry for failed orders.

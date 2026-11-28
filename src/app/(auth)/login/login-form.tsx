@@ -34,7 +34,7 @@ export function LoginForm() {
       const { user } = (await response.json()) as { user: CurrentUser };
       // Next.js keeps hidden pages alive, so clear the password.
       form.reset();
-      router.push(user.role === "ADMIN" ? "/admin" : "/");
+      router.push(user.role === "ADMIN" ? "/admin" : "/orders");
       router.refresh();
     } catch {
       setError({
