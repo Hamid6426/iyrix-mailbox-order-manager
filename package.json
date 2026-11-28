@@ -22,7 +22,7 @@
     "db:studio": "DOTENV_CONFIG_PATH=/dev/null drizzle-kit studio",
     "docker:db": "podman compose -p iyrix-dev --env-file .env.local -f docker-compose.yml -f docker-compose.dev.yml up -d db",
     "docker:dev": "podman compose -p iyrix-dev --env-file .env.local -f docker-compose.yml -f docker-compose.dev.yml up -d --build",
-    "docker:dev:deps": "npm run docker:dev:down && podman volume rm -f iyrix-dev_node_modules && npm run docker:dev",
+    "docker:dev:deps": "npm run docker:dev:down && podman volume rm -f iyrix-dev_node_modules iyrix-dev_next_cache && npm run docker:dev",
     "docker:dev:down": "podman compose -p iyrix-dev --env-file .env.local -f docker-compose.yml -f docker-compose.dev.yml down",
     "docker:prod": "podman compose -p iyrix-prod --env-file .env -f docker-compose.yml -f docker-compose.prod.yml up -d --build",
     "docker:prod:down": "podman compose -p iyrix-prod --env-file .env -f docker-compose.yml -f docker-compose.prod.yml down"
