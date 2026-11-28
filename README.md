@@ -34,6 +34,23 @@ Stop with `npm run docker:dev:down` or `npm run docker:prod:down`. Data stays in
 
 After changing dependencies, run `npm run docker:dev:deps`. Run Drizzle through `npm run db:generate`, `db:migrate` and `db:studio`. They use `.env.local`.
 
+## Database
+
+With the dev database running:
+
+```bash
+npm run db:migrate
+npm run db:seed
+```
+
+Demo logins (local only):
+
+| Role     | Email             | Password       |
+| -------- | ----------------- | -------------- |
+| Admin    | admin@example.com | admin-demo-123 |
+| Customer | alice@example.com | alice-demo-123 |
+| Customer | bob@example.com   | bob-demo-123   |
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
