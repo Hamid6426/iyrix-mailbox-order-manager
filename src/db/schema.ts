@@ -12,14 +12,11 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import { ORDER_STATUSES } from "../domain/order-status";
+
 export const userRole = pgEnum("user_role", ["CUSTOMER", "ADMIN"]);
 export const provider = pgEnum("provider", ["GOOGLE", "MICROSOFT"]);
-export const orderStatus = pgEnum("order_status", [
-  "PENDING",
-  "PROVISIONING",
-  "ACTIVE",
-  "FAILED",
-]);
+export const orderStatus = pgEnum("order_status", ORDER_STATUSES);
 export const mailboxStatus = pgEnum("mailbox_status", [
   "PENDING",
   "ACTIVE",
