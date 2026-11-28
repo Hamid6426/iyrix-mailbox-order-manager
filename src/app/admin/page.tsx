@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { STATUS_LABELS } from "@/components/format";
+import { STATUS_LABELS } from "@/lib/format";
 import { getDb } from "@/db";
 import { requireAdminPage } from "@/lib/auth/current-user";
 import { ORDER_STATUSES } from "@/lib/order-status";

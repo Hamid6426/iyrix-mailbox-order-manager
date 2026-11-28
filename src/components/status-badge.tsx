@@ -1,7 +1,7 @@
 import { Badge } from "@radix-ui/themes";
 import { CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 
-import { STATUS_LABELS } from "@/components/format";
+import { STATUS_LABELS } from "@/lib/format";
 import type { OrderStatus } from "@/lib/order-status";
 
 type BadgeColor = "gray" | "blue" | "green" | "red";

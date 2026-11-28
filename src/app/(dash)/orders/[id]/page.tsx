@@ -5,11 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import {
-  formatDateTime,
-  PROVIDER_LABELS,
-  STATUS_LABELS,
-} from "@/components/format";
+import { formatDateTime, PROVIDER_LABELS, STATUS_LABELS } from "@/lib/format";
 import { StatusBadge } from "@/components/status-badge";
 import { getDb } from "@/db";
 import { requireCustomerPage } from "@/lib/auth/current-user";
