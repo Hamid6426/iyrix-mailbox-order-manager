@@ -19,7 +19,9 @@ const STATUS_BY_CODE: Record<ErrorCode, number> = {
   INVALID_CREDENTIALS: 401,
   IDEMPOTENCY_CONFLICT: 409,
   INVALID_TRANSITION: 409,
+  NOT_FOUND: 404,
   TOO_MANY_ATTEMPTS: 429,
+  UNAUTHENTICATED: 401,
 };
 
 /** The one place that turns a thrown error into an HTTP response. */

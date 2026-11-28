@@ -3,7 +3,9 @@ export type ErrorCode =
   | "IDEMPOTENCY_CONFLICT"
   | "INVALID_CREDENTIALS"
   | "INVALID_TRANSITION"
-  | "TOO_MANY_ATTEMPTS";
+  | "NOT_FOUND"
+  | "TOO_MANY_ATTEMPTS"
+  | "UNAUTHENTICATED";
 
 /** A failure the caller caused. Its message is safe to show to them. */
 export abstract class DomainError extends Error {
@@ -27,6 +29,20 @@ export class TooManyAttemptsError extends DomainError {
     const minutes = Math.ceil(retryAfterSeconds / 60);
     super(`Too many sign in attempts. Try again in ${minutes} min.`);
   }
+}
+
+export class UnauthenticatedError extends DomainError {
+  override readonly name = "UnauthenticatedError";
+  readonly code = "UNAUTHENTICATED";
+
+  constructor() {
+    super("Sign in to continue.");
+  }
+}
+
+export class NotFoundError extends DomainError {
+  override readonly name = "NotFoundError";
+  readonly code = "NOT_FOUND";
 }
 
 export class ForbiddenError extends DomainError {
