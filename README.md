@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Setup
+
+1. Copy `.env.example` to `.env.local` (development) and `.env` (production). Set `POSTGRES_PASSWORD` in both.
+2. Run one of these:
+
+| Command               | What it starts                                 | URL                   |
+| --------------------- | ---------------------------------------------- | --------------------- |
+| `npm run docker:dev`  | PostgreSQL (port 5433) and the app, hot reload | http://localhost:3000 |
+| `npm run docker:prod` | PostgreSQL (not published) and the built app   | http://localhost:3001 |
+
+Stop with `npm run docker:dev:down` or `npm run docker:prod:down`. Data stays in the volumes.
+
+After changing dependencies, run `npm run docker:dev:deps`. Run Drizzle through `npm run db:generate`, `db:migrate` and `db:studio`. They use `.env.local`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
