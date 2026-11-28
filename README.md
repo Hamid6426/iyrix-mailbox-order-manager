@@ -63,6 +63,16 @@ curl -i http://localhost:3000/api/auth/login \
   -d '{"email":"admin@example.com","password":"admin-demo-123"}'
 ```
 
+## Admin
+
+| Endpoint                            | What it does                                     |
+| ----------------------------------- | ------------------------------------------------ |
+| `GET /api/admin/orders`             | List orders. Query: `status`, `provider`, `page` |
+| `GET /api/admin/orders/[id]`        | One order with mailboxes and audit log           |
+| `POST /api/admin/orders/[id]/retry` | Move a failed order back to `PENDING`            |
+
+These need an admin session cookie. Without one they return 401, and 403 for customers.
+
 ## Tests
 
 | Command                    | Runs              | Needs the dev database |
