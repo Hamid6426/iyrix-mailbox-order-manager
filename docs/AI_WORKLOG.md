@@ -18,6 +18,7 @@ After the first version of these documents:
 - Checked every screen and flow in the browser.
 - Renamed files with role suffixes, such as `order.service.ts`.
 - Merged the three Compose files and two env files into one of each, as there is no production deployment.
+- Added sign out and a home page.
 
 ### Commit history
 
@@ -27,18 +28,20 @@ Not every commit was made as its code was written. The state machine, order crea
 
 1. Foundation:
    > Configure docker-compose.yml, docker-compose.prod.yml and docker-compose.dev.yml with postgresql 18 [...] Use alpine linux in Dockerfile with specified version since I am using podman in linux. After that Configure drizzle, tailwind latest, prettier and prettier tailwind, and strict typescript configs by checking the docs at their website [...] Let me fill the password for DB of both enviromnents and then you can build the container, check for any issues, solve them and up the containers.
-2. Schema (separate session), followed by review notes and a naming correction:
+2. Schema (separate session). Claude Code suggested it, and I made tweaks to the suggested schema:
 
-   > suggest the db schema
+   > suggest the db schema in schema.ts
+
+   Then:
 
    > UPPERCASE enums please
 
-3. Correcting a wrong change:
-   > You are using the configuration which is used in a react project while deleting the tailwind config which are already configured in next.config.ts with turbopa
-4. Scoping security work:
+3. Scoping security work:
    > built app/(auth)/login/page.tsx and limit on repeated login attempts.
-5. Fanning out one slice across agents:
-   > next create admin routes and admin pages at app/admin/* ... have a dashboardsidebar ... no need for dashboardheader ...
+4. Fanning out one slice across agents:
+   > next create admin routes and admin pages at app/admin/* ... have a dashboardsidebar ... no need for dashboardheader
+5. The last large change:
+   > Refactor time based on my tastes: folder structure inside src/ should become app/ components/ db/ lib/ repositories/ schemas/(for zod) services/ and worker/ so import here and there ... in src/app/ it should be (auth)/ (dash)/ admin/ api/ and other next.js files. install radix ui, select a light theme, remove any dark theme settings, icon library lucide-react. there is also usage of OOPs but most JS/TS devs prefer functional programming so change them. Move unit tests to a new folder ./tests/unit while the folder structure of src and test should mirror so its easy to navigate through, pass all linting errors as well as warnings and finally define #/* for ./tests/* and make use of aliases for imports
 
 ## Where Claude Code was wrong
 
@@ -55,14 +58,13 @@ Not every commit was made as its code was written. The state machine, order crea
 
 ## Changed by hand
 
-- Reorganised the folder structure, redesigned the pages and moved the types.
+- Started the new project.
 - Corrected configuration that Claude Code got wrong.
-  - TODO: list the files and what changed in each.
 - Filled in database passwords, ran commands, and made some of the commits.
 
 ## Time per phase
 
-Wall clock on 28 November 2026 (UTC+5), taken from session and commit timestamps. It includes waiting for builds and agents.
+Wall clock on 28 and 29 November 2026 (UTC+5), taken from session and commit timestamps. It includes waiting for builds and agents.
 
 | Phase                                                   | From  | To    | Minutes |
 | ------------------------------------------------------- | ----- | ----- | ------- |
@@ -78,6 +80,7 @@ Wall clock on 28 November 2026 (UTC+5), taken from session and commit timestamps
 | Folder refactor and page redesign                       | 22:57 | 23:10 | 13      |
 | Browser checks and fixes                                | 23:10 | 23:35 | 25      |
 | File naming, types, one Compose and env file, documents | 23:35 | 23:53 | 18      |
-| **Total**                                               |       |       | **209** |
+| Sign out and home page                                  | 00:02 | 00:04 | 2       |
+| **Total**                                               |       |       | **211** |
 
 The demo video is not included.
