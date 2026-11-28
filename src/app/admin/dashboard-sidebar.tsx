@@ -5,6 +5,8 @@ import { LayoutDashboard, Package, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { LogoutButton } from "@/components/logout-button";
+
 const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: Package },
@@ -46,6 +48,9 @@ function SidebarNav({ pathname }: { pathname: string | null }) {
           ))}
         </ul>
       </nav>
+      <div className="mt-4 px-3">
+        <LogoutButton />
+      </div>
     </aside>
   );
 }
