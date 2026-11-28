@@ -12,10 +12,12 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import { PROVIDERS } from "../domain/order";
 import { ORDER_STATUSES } from "../domain/order-status";
+import { USER_ROLES } from "../domain/user";
 
-export const userRole = pgEnum("user_role", ["CUSTOMER", "ADMIN"]);
-export const provider = pgEnum("provider", ["GOOGLE", "MICROSOFT"]);
+export const userRole = pgEnum("user_role", USER_ROLES);
+export const provider = pgEnum("provider", PROVIDERS);
 export const orderStatus = pgEnum("order_status", ORDER_STATUSES);
 export const mailboxStatus = pgEnum("mailbox_status", [
   "PENDING",

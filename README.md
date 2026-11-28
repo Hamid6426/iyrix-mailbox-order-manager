@@ -63,9 +63,13 @@ curl -i http://localhost:3000/api/auth/login \
 
 ## Tests
 
-```bash
-npm test
-```
+| Command                    | Runs              | Needs the dev database |
+| -------------------------- | ----------------- | ---------------------- |
+| `npm test`                 | Everything        | Yes                    |
+| `npm run test:unit`        | Unit tests        | No                     |
+| `npm run test:integration` | Integration tests | Yes                    |
+
+Integration tests use their own database (`iyrix_dev_test`), created automatically. Development data is not touched.
 
 ## Learn More
 
