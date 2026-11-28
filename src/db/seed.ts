@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 
 import { hashPassword } from "../auth/password";
-import { db } from "./index";
+import { getDb } from "./index";
 import { users } from "./schema";
 
 // Demo logins for local use only. They are also listed in README.md.
@@ -25,7 +25,7 @@ async function seed(): Promise<void> {
   );
 
   // Safe to run again: existing users are reset to the demo password and role.
-  await db
+  await getDb()
     .insert(users)
     .values(rows)
     .onConflictDoUpdate({
@@ -44,4 +44,4 @@ seed()
     console.error(error);
     process.exitCode = 1;
   })
-  .finally(() => db.$client.end());
+  .finally(() => getDb().$client.end());

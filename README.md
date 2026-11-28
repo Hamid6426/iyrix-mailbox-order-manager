@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Setup
 
-1. Copy `.env.example` to `.env.local` (development) and `.env` (production). Set `POSTGRES_PASSWORD` in both.
+1. Copy `.env.example` to `.env.local` (development) and `.env` (production). Set `POSTGRES_PASSWORD` and `SESSION_SECRET` in both.
 2. Run one of these:
 
 | Command               | What it starts                                 | URL                   |
@@ -50,6 +50,22 @@ Demo logins (local only):
 | Admin    | admin@example.com | admin-demo-123 |
 | Customer | alice@example.com | alice-demo-123 |
 | Customer | bob@example.com   | bob-demo-123   |
+
+## Login
+
+`POST /api/auth/login` sets a session cookie that lasts 8 hours.
+
+```bash
+curl -i http://localhost:3000/api/auth/login \
+  -H "content-type: application/json" \
+  -d '{"email":"admin@example.com","password":"admin-demo-123"}'
+```
+
+## Tests
+
+```bash
+npm test
+```
 
 ## Learn More
 

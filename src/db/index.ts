@@ -3,13 +3,20 @@ import { Pool } from "pg";
 
 import { getDbCredentials } from "./env";
 
-// Reuse one pool across hot reloads in development.
-const globalForDb = globalThis as typeof globalThis & { dbPool?: Pool };
-
-const pool = globalForDb.dbPool ?? new Pool(getDbCredentials());
-
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.dbPool = pool;
+function createDb() {
+  return drizzle({ client: new Pool(getDbCredentials()) });
 }
 
-export const db = drizzle({ client: pool });
+// Kept on globalThis so hot reloads in development reuse one pool.
+const globalForDb = globalThis as typeof globalThis & {
+  database?: ReturnType<typeof createDb>;
+};
+
+/**
+ * Connects on first use, because `next build` imports this module
+ * without any database settings.
+ */
+export function getDb() {
+  globalForDb.database ??= createDb();
+  return globalForDb.database;
+}
