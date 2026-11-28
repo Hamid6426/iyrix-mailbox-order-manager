@@ -1,0 +1,16 @@
+import { Suspense } from "react";
+
+import { CustomerSidebar, CustomerSidebarFallback } from "./customer-sidebar";
+
+// No session check here: each page and action checks it before reading data.
+export default function CustomerLayout({ children }: LayoutProps<"/">) {
+  return (
+    <div className="flex flex-1 flex-col md:flex-row">
+      {/* usePathname suspends on routes with unknown params, such as [id]. */}
+      <Suspense fallback={<CustomerSidebarFallback />}>
+        <CustomerSidebar />
+      </Suspense>
+      <main className="min-w-0 flex-1 p-6">{children}</main>
+    </div>
+  );
+}

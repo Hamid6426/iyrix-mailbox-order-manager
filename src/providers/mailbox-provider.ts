@@ -20,7 +20,7 @@ export interface MailboxProvider {
 
 export type ProviderRegistry = Readonly<Record<Provider, MailboxProvider>>;
 
-/** A failure reported by a provider. Its message is shown to admins. */
+/** A failure reported by a provider. Customers and admins see its message. */
 export class ProviderError extends Error {
   override readonly name = "ProviderError";
 }

@@ -27,6 +27,21 @@ export async function requireAdminPage(): Promise<CurrentUser> {
 }
 
 /**
+ * For customer pages and Server Actions. Same rules as requireAdminPage:
+ * call it before any query, never inside try/catch.
+ */
+export async function requireCustomerPage(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+  if (user.role !== "CUSTOMER") {
+    redirect("/admin");
+  }
+  return user;
+}
+
+/**
  * For route handlers.
  *
  * @throws UnauthenticatedError when not signed in.
