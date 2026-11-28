@@ -75,6 +75,22 @@ Sign in as the admin to open http://localhost:3000/admin: order counts, a filter
 
 These need an admin session cookie. Without one they return 401, and 403 for customers.
 
+## Worker
+
+The worker provisions waiting orders. `npm run docker:dev` already starts one. To run it on your machine instead:
+
+```bash
+npm run worker            # keeps running
+npm run worker -- --once  # exits when no order is waiting
+```
+
+Running several workers at once is safe.
+
+- A worker claims an order with `FOR UPDATE SKIP LOCKED`, a claim token and a 30 second lease that it keeps renewing.
+- If a worker dies, another takes the order over when the lease runs out. Mailboxes already created are not requested again.
+- A worker can die after the provider created a mailbox but before saving it. The call is then repeated, so a real provider must accept the same address twice.
+- The mock providers take 2 to 4 seconds per mailbox and fail about 20% of calls. An order is `FAILED` if any mailbox fails, so large orders usually need several retries.
+
 ## Tests
 
 | Command                    | Runs              | Needs the dev database |

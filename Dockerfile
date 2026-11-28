@@ -6,7 +6,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci
+# The cache mount keeps downloaded packages between builds.
+RUN --mount=type=cache,target=/root/.npm npm ci
 
 # Development: source is bind mounted over /app by docker-compose.dev.yml.
 FROM deps AS dev
@@ -14,6 +15,14 @@ ENV NODE_ENV=development
 COPY . .
 EXPOSE 3000
 CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
+
+# Production worker: runs the TypeScript sources with tsx.
+FROM deps AS worker
+ENV NODE_ENV=production
+COPY tsconfig.json ./
+COPY src ./src
+USER node
+CMD ["node_modules/.bin/tsx", "src/worker/main.ts"]
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules

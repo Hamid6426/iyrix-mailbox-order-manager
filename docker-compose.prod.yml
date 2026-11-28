@@ -4,6 +4,13 @@ services:
   db:
     restart: unless-stopped
 
+  worker:
+    build:
+      context: .
+      target: worker
+    image: localhost/iyrix-worker:prod
+    restart: unless-stopped
+
   app:
     build:
       target: runner
