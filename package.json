@@ -20,6 +20,7 @@
     "db:migrate": "DOTENV_CONFIG_PATH=/dev/null drizzle-kit migrate",
     "db:seed": "tsx --env-file=.env.local src/db/seed.ts",
     "db:studio": "DOTENV_CONFIG_PATH=/dev/null drizzle-kit studio",
+    "docker:db": "podman compose -p iyrix-dev --env-file .env.local -f docker-compose.yml -f docker-compose.dev.yml up -d db",
     "docker:dev": "podman compose -p iyrix-dev --env-file .env.local -f docker-compose.yml -f docker-compose.dev.yml up -d --build",
     "docker:dev:deps": "npm run docker:dev:down && podman volume rm -f iyrix-dev_node_modules && npm run docker:dev",
     "docker:dev:down": "podman compose -p iyrix-dev --env-file .env.local -f docker-compose.yml -f docker-compose.dev.yml down",
