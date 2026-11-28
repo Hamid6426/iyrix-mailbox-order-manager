@@ -7,14 +7,14 @@ import {
   selectCustomerOrderEvents,
   selectCustomerOrderMailboxes,
   selectCustomerOrderSummaries,
-} from "@/repositories/customer-order-repository";
-import { orderIdSchema } from "@/schemas/admin-orders";
+} from "@/repositories/customer-order.repository";
+import { orderIdSchema } from "@/schemas/admin-orders.schema";
 import {
   CUSTOMER_PAGE_SIZE,
   type CustomerOrderDetail,
   type CustomerOrderList,
   type CustomerOrderListQuery,
-} from "@/schemas/customer-orders";
+} from "@/schemas/customer-orders.schema";
 
 function assertCustomer(user: CurrentUser): void {
   if (user.role !== "CUSTOMER") {

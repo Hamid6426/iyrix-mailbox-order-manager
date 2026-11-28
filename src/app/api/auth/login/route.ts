@@ -7,7 +7,7 @@ import {
   SESSION_SECONDS,
 } from "@/lib/auth/session";
 import { toErrorResponse } from "@/lib/http/error-response";
-import { authenticate } from "@/services/auth-service";
+import { authenticate } from "@/services/auth.service";
 
 export async function POST(request: Request): Promise<Response> {
   try {

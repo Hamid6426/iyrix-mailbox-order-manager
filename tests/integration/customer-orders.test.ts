@@ -5,11 +5,11 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 
 import { mailboxes, orderEvents, orders, users } from "@/db/schema";
 import type { CurrentUser, UserRole } from "@/lib/user";
-import { customerOrderListQuerySchema } from "@/schemas/customer-orders";
+import { customerOrderListQuerySchema } from "@/schemas/customer-orders.schema";
 import {
   getCustomerOrder,
   listCustomerOrders,
-} from "@/services/customer-order-service";
+} from "@/services/customer-order.service";
 import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());

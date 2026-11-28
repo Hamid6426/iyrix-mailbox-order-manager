@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { createMockGoogleProvider } from "@/lib/providers/google-provider";
-import { isProviderError } from "@/lib/providers/mailbox-provider";
-import { createMockMicrosoftProvider } from "@/lib/providers/microsoft-provider";
-import { createProviderRegistry } from "@/lib/providers/registry";
+import { createMockGoogleProvider } from "@/lib/providers/google.provider";
+import { isProviderError } from "@/lib/providers/mailbox.provider";
+import { createMockMicrosoftProvider } from "@/lib/providers/microsoft.provider";
+import { createProviderRegistry } from "@/lib/providers/provider.registry";
 
 const instant = { minDelayMs: 0, maxDelayMs: 0 };
 

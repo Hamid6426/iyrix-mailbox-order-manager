@@ -9,15 +9,15 @@ import { mailboxes, orderEvents, orders, users } from "@/db/schema";
 import {
   createProviderError,
   type ProviderRegistry,
-} from "@/lib/providers/mailbox-provider";
+} from "@/lib/providers/mailbox.provider";
 import type { CurrentUser } from "@/lib/user";
-import { retryOrder } from "@/services/admin-order-service";
-import { createOrder } from "@/services/order-service";
+import { retryOrder } from "@/services/admin-order.service";
+import { createOrder } from "@/services/order.service";
 import {
   claimNextOrder,
   processNextOrder,
   provisionClaimedOrder,
-} from "@/services/provisioning-service";
+} from "@/services/provisioning.service";
 import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());

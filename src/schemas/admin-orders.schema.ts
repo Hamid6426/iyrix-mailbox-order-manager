@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/order-status";
-import { type Provider, PROVIDERS } from "@/schemas/order";
+import { type Provider, PROVIDERS } from "@/schemas/order.schema";
 
 export const ADMIN_PAGE_SIZE = 10;
 const MAX_PAGE = 100_000;

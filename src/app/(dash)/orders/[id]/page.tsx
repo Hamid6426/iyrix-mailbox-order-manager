@@ -11,7 +11,7 @@ import { getDb } from "@/db";
 import { requireCustomerPage } from "@/lib/auth/current-user";
 import { isErrorCode } from "@/lib/errors";
 import type { Actor } from "@/lib/order-status";
-import { getCustomerOrder } from "@/services/customer-order-service";
+import { getCustomerOrder } from "@/services/customer-order.service";
 
 export const metadata: Metadata = {
   title: "Order details",

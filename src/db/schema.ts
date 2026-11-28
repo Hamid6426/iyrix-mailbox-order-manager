@@ -14,7 +14,7 @@ import {
 
 import { ORDER_STATUSES } from "@/lib/order-status";
 import { USER_ROLES } from "@/lib/user";
-import { PROVIDERS } from "@/schemas/order";
+import { PROVIDERS } from "@/schemas/order.schema";
 
 export const userRole = pgEnum("user_role", USER_ROLES);
 export const provider = pgEnum("provider", PROVIDERS);

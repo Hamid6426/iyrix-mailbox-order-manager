@@ -11,7 +11,7 @@ import { getDb } from "@/db";
 import { requireAdminPage } from "@/lib/auth/current-user";
 import { isErrorCode } from "@/lib/errors";
 import { canTransition } from "@/lib/order-status";
-import { getOrderDetail } from "@/services/admin-order-service";
+import { getOrderDetail } from "@/services/admin-order.service";
 import { RetryButton } from "../retry-button";
 
 export const metadata: Metadata = {

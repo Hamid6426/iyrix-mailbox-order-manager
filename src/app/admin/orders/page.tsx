@@ -11,9 +11,9 @@ import { canTransition, ORDER_STATUSES } from "@/lib/order-status";
 import {
   type OrderListQuery,
   orderListPageQuerySchema,
-} from "@/schemas/admin-orders";
-import { PROVIDERS } from "@/schemas/order";
-import { listOrders } from "@/services/admin-order-service";
+} from "@/schemas/admin-orders.schema";
+import { PROVIDERS } from "@/schemas/order.schema";
+import { listOrders } from "@/services/admin-order.service";
 import { RetryButton } from "./retry-button";
 
 export const metadata: Metadata = {

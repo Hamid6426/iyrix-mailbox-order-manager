@@ -16,8 +16,8 @@ import { formatDateTime, PROVIDER_LABELS } from "@/lib/format";
 import { StatusBadge } from "@/components/status-badge";
 import { getDb } from "@/db";
 import { requireCustomerPage } from "@/lib/auth/current-user";
-import { customerOrderListQuerySchema } from "@/schemas/customer-orders";
-import { listCustomerOrders } from "@/services/customer-order-service";
+import { customerOrderListQuerySchema } from "@/schemas/customer-orders.schema";
+import { listCustomerOrders } from "@/services/customer-order.service";
 
 export const metadata: Metadata = {
   title: "My orders",

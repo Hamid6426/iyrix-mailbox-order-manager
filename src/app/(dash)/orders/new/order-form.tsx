@@ -20,7 +20,11 @@ import {
 } from "react";
 
 import { PROVIDER_LABELS } from "@/lib/format";
-import { MAX_MAILBOXES, MIN_MAILBOXES, PROVIDERS } from "@/schemas/order";
+import {
+  MAX_MAILBOXES,
+  MIN_MAILBOXES,
+  PROVIDERS,
+} from "@/schemas/order.schema";
 
 import { createOrderAction, type CreateOrderState } from "./actions";
 

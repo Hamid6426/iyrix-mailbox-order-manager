@@ -6,7 +6,7 @@ import { ZodError } from "zod";
 
 import { mailboxes, orderEvents, orders, users } from "@/db/schema";
 import type { CurrentUser } from "@/lib/user";
-import { createOrder } from "@/services/order-service";
+import { createOrder } from "@/services/order.service";
 import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());

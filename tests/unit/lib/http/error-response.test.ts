@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { forbiddenError, idempotencyConflictError } from "@/lib/errors";
 import { toErrorResponse } from "@/lib/http/error-response";
 import { invalidTransitionError } from "@/lib/order-status";
-import { createOrderSchema } from "@/schemas/order";
+import { createOrderSchema } from "@/schemas/order.schema";
 
 describe("toErrorResponse", () => {
   afterEach(() => vi.restoreAllMocks());

@@ -3,7 +3,7 @@ import { unstable_rethrow } from "next/navigation";
 import { getDb } from "@/db";
 import { requireAdminApi } from "@/lib/auth/current-user";
 import { toErrorResponse } from "@/lib/http/error-response";
-import { getOrderDetail, retryOrder } from "@/services/admin-order-service";
+import { getOrderDetail, retryOrder } from "@/services/admin-order.service";
 
 export async function POST(
   _request: Request,

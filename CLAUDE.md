@@ -51,6 +51,7 @@ tests/integration  tests against a real database
 - Customer queries are always scoped by the customer ID.
 - Expected failures are functional `DomainError` values from `src/lib/errors.ts`. Only `src/lib/http/error-response.ts` turns errors into responses.
 - Use `@/*` for `src/*` imports and `#/*` for `tests/*` imports.
+- File names are kebab-case with a role suffix: `admin-order.service.ts`, `user.repository.ts`, `login.schema.ts`, `google.provider.ts`.
 - No em dashes in code, comments or documents.
 
 ## Gotchas

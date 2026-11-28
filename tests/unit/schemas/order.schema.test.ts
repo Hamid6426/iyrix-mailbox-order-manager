@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createOrderSchema, mailboxAddresses } from "@/schemas/order";
+import { createOrderSchema, mailboxAddresses } from "@/schemas/order.schema";
 
 const valid = {
   domain: "example.com",

@@ -7,7 +7,7 @@ import { z, ZodError } from "zod";
 import { getDb } from "@/db";
 import { requireCustomerPage } from "@/lib/auth/current-user";
 import { isDomainError } from "@/lib/errors";
-import { createOrder } from "@/services/order-service";
+import { createOrder } from "@/services/order.service";
 
 export type CreateOrderState = {
   readonly error?: string;

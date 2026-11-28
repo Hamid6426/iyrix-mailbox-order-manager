@@ -3,7 +3,7 @@ import { and, asc, eq, lt, ne, or, sql } from "drizzle-orm";
 import { mailboxes, orders } from "@/db/schema";
 import type { Database, Transaction } from "@/db/types";
 import type { OrderStatus } from "@/lib/order-status";
-import type { Order } from "@/repositories/order-repository";
+import type { Order } from "@/repositories/order.repository";
 
 // Lease times use the database clock, so workers on different machines agree.
 function leaseEnd(leaseMs: number) {

@@ -3,8 +3,8 @@ import { createAttemptLimiter } from "@/lib/auth/attempt-limiter";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { invalidCredentialsError, tooManyAttemptsError } from "@/lib/errors";
 import type { CurrentUser } from "@/lib/user";
-import { findUserByEmail } from "@/repositories/user-repository";
-import { loginSchema } from "@/schemas/login";
+import { findUserByEmail } from "@/repositories/user.repository";
+import { loginSchema } from "@/schemas/login.schema";
 
 // 5 tries per email in 15 minutes. A correct password clears the count.
 const loginLimiter = createAttemptLimiter({

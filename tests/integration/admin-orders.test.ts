@@ -6,14 +6,14 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { mailboxes, orderEvents, orders, users } from "@/db/schema";
 import type { OrderStatus } from "@/lib/order-status";
 import type { CurrentUser, UserRole } from "@/lib/user";
-import { orderListQuerySchema } from "@/schemas/admin-orders";
-import type { Provider } from "@/schemas/order";
+import { orderListQuerySchema } from "@/schemas/admin-orders.schema";
+import type { Provider } from "@/schemas/order.schema";
 import {
   getOrderDetail,
   getOrderStatusCounts,
   listOrders,
   retryOrder,
-} from "@/services/admin-order-service";
+} from "@/services/admin-order.service";
 import { getTestDbCredentials } from "#/integration/test-database";
 
 const pool = new Pool(getTestDbCredentials());

@@ -12,8 +12,8 @@ import {
   selectOrderEvents,
   selectOrderMailboxes,
   selectOrderSummaries,
-} from "@/repositories/admin-order-repository";
-import { insertOrderEvent } from "@/repositories/order-repository";
+} from "@/repositories/admin-order.repository";
+import { insertOrderEvent } from "@/repositories/order.repository";
 import {
   ADMIN_PAGE_SIZE,
   type AdminOrderDetail,
@@ -21,7 +21,7 @@ import {
   orderIdSchema,
   type OrderListQuery,
   type OrderStatusCounts,
-} from "@/schemas/admin-orders";
+} from "@/schemas/admin-orders.schema";
 
 function assertAdmin(user: CurrentUser): void {
   if (user.role !== "ADMIN") {

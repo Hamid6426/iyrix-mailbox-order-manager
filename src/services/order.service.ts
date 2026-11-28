@@ -7,8 +7,8 @@ import {
   insertOrderEvent,
   insertOrderIfNew,
   type Order,
-} from "@/repositories/order-repository";
-import { createOrderSchema, mailboxAddresses } from "@/schemas/order";
+} from "@/repositories/order.repository";
+import { createOrderSchema, mailboxAddresses } from "@/schemas/order.schema";
 
 export type CreateOrderResult = {
   readonly order: Order;

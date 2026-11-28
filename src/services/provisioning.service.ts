@@ -6,8 +6,8 @@ import {
   isProviderError,
   type MailboxProvider,
   type ProviderRegistry,
-} from "@/lib/providers/mailbox-provider";
-import { insertOrderEvent, type Order } from "@/repositories/order-repository";
+} from "@/lib/providers/mailbox.provider";
+import { insertOrderEvent, type Order } from "@/repositories/order.repository";
 import {
   countUnfinishedMailboxes,
   lockNextClaimableOrder,
@@ -17,7 +17,7 @@ import {
   renewLease,
   selectUnfinishedMailboxes,
   updateMailbox,
-} from "@/repositories/provisioning-repository";
+} from "@/repositories/provisioning.repository";
 
 export type ProvisioningOptions = {
   /** How long a silent worker keeps an order before another may take it. */

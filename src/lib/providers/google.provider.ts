@@ -1,8 +1,8 @@
-import type { MailboxProvider } from "@/lib/providers/mailbox-provider";
+import type { MailboxProvider } from "@/lib/providers/mailbox.provider";
 import {
   createMockMailboxProvider,
   type MockOptions,
-} from "@/lib/providers/mock-provider";
+} from "@/lib/providers/mock.provider";
 
 export function createMockGoogleProvider(
   options?: Partial<MockOptions>,

@@ -7,7 +7,7 @@ import type { UserRole } from "@/lib/user";
 import type {
   CustomerOrderDetail,
   CustomerOrderSummary,
-} from "@/schemas/customer-orders";
+} from "@/schemas/customer-orders.schema";
 
 // Every query here takes the customer's ID, so none can reach another's order.
 

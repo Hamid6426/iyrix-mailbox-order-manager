@@ -5,8 +5,8 @@ import {
   type CreatedMailbox,
   createProviderError,
   type MailboxProvider,
-} from "@/lib/providers/mailbox-provider";
-import type { Provider } from "@/schemas/order";
+} from "@/lib/providers/mailbox.provider";
+import type { Provider } from "@/schemas/order.schema";
 
 export type MockOptions = {
   readonly minDelayMs: number;

@@ -5,8 +5,8 @@ import { refresh } from "next/cache";
 import { getDb } from "@/db";
 import { requireAdminPage } from "@/lib/auth/current-user";
 import { isDomainError } from "@/lib/errors";
-import { orderIdSchema } from "@/schemas/admin-orders";
-import { retryOrder } from "@/services/admin-order-service";
+import { orderIdSchema } from "@/schemas/admin-orders.schema";
+import { retryOrder } from "@/services/admin-order.service";
 
 export type RetryOrderState = {
   readonly error?: string;

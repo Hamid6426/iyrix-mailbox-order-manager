@@ -7,7 +7,7 @@ import { STATUS_LABELS } from "@/lib/format";
 import { getDb } from "@/db";
 import { requireAdminPage } from "@/lib/auth/current-user";
 import { ORDER_STATUSES } from "@/lib/order-status";
-import { getOrderStatusCounts } from "@/services/admin-order-service";
+import { getOrderStatusCounts } from "@/services/admin-order.service";
 
 export const metadata: Metadata = {
   title: "Dashboard",

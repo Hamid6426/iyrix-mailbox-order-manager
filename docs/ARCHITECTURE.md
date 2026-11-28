@@ -32,13 +32,13 @@ The app and the worker are separate processes. They share the services and talk 
 
 ### 3. Strategy (provider interface and registry)
 
-- **Where:** `src/lib/providers/mailbox-provider.ts`, `google-provider.ts`, `microsoft-provider.ts`, `registry.ts`.
-- **Why:** the worker only knows `createMailbox(address)`. A real provider replaces a mock in the registry. Tests pass fake providers that record each call. The two mocks share their delay and failure behaviour in `mock-provider.ts`.
+- **Where:** `src/lib/providers/mailbox.provider.ts`, `google.provider.ts`, `microsoft.provider.ts`, `provider.registry.ts`.
+- **Why:** the worker only knows `createMailbox(address)`. A real provider replaces a mock in the registry. Tests pass fake providers that record each call. The two mocks share their delay and failure behaviour in `mock.provider.ts`.
 - **Rejected:** a `switch` on the provider name inside the worker. Every new provider would change the worker.
 
 ### 4. Queue and worker on PostgreSQL
 
-- **Where:** `src/services/provisioning-service.ts`, `src/repositories/provisioning-repository.ts`, `src/worker/main.ts`.
+- **Where:** `src/services/provisioning.service.ts`, `src/repositories/provisioning.repository.ts`, `src/worker/main.ts`.
 - **How an order is never processed twice:**
 
 | Safeguard     | What it prevents                                                       |
@@ -55,7 +55,7 @@ The app and the worker are separate processes. They share the services and talk 
 
 ### 5. Idempotency key
 
-- **Where:** unique constraint on `(customer_id, idempotency_key)` in `src/db/schema.ts`, `src/services/order-service.ts`, `src/app/(dash)/orders/new/order-form.tsx`.
+- **Where:** unique constraint on `(customer_id, idempotency_key)` in `src/db/schema.ts`, `src/services/order.service.ts`, `src/app/(dash)/orders/new/order-form.tsx`.
 - **Why:** the database decides the winner, so parallel requests are safe. A repeat returns the first order. The same key with different details is rejected. The form keeps its key when a request fails, because the order may already exist.
 - **Rejected:** looking for an existing order before inserting. Two requests can both find nothing.
 

@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 import type { Actor, OrderStatus } from "@/lib/order-status";
-import type { MailboxStatus } from "@/schemas/admin-orders";
-import type { Provider } from "@/schemas/order";
+import type { MailboxStatus } from "@/schemas/admin-orders.schema";
+import type { Provider } from "@/schemas/order.schema";
 
 export const CUSTOMER_PAGE_SIZE = 10;
 const MAX_PAGE = 100_000;
