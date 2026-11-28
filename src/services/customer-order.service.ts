@@ -9,12 +9,12 @@ import {
   selectCustomerOrderSummaries,
 } from "@/repositories/customer-order.repository";
 import { orderIdSchema } from "@/schemas/admin-orders.schema";
-import {
-  CUSTOMER_PAGE_SIZE,
-  type CustomerOrderDetail,
-  type CustomerOrderList,
-  type CustomerOrderListQuery,
-} from "@/schemas/customer-orders.schema";
+import { CUSTOMER_PAGE_SIZE } from "@/schemas/customer-orders.schema";
+import type {
+  CustomerOrderDetail,
+  CustomerOrderList,
+  CustomerOrderListQuery,
+} from "@/types/customer-orders.types";
 
 function assertCustomer(user: CurrentUser): void {
   if (user.role !== "CUSTOMER") {

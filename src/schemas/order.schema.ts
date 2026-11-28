@@ -2,7 +2,11 @@ import { z } from "zod";
 
 export const PROVIDERS = ["GOOGLE", "MICROSOFT"] as const;
 
-export type Provider = (typeof PROVIDERS)[number];
+export const providerSchema = z.enum(PROVIDERS);
+
+export const MAILBOX_STATUSES = ["PENDING", "ACTIVE", "FAILED"] as const;
+
+export const mailboxStatusSchema = z.enum(MAILBOX_STATUSES);
 
 export const MIN_MAILBOXES = 1;
 export const MAX_MAILBOXES = 50;
@@ -33,8 +37,6 @@ export const createOrderSchema = z.object({
   /** The client sends the same key again when it retries a request. */
   idempotencyKey: z.string().trim().min(1).max(255),
 });
-
-export type CreateOrderInput = z.output<typeof createOrderSchema>;
 
 export function mailboxAddresses(domain: string, count: number): string[] {
   return Array.from(

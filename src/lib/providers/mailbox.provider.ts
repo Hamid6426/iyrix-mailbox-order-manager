@@ -1,4 +1,4 @@
-import type { Provider } from "@/schemas/order.schema";
+import type { Provider } from "@/types/order.types";
 
 export type CreatedMailbox = {
   /** The provider's ID for the mailbox. */

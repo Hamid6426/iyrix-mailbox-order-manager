@@ -177,6 +177,7 @@ describe("provisioning", () => {
         done.push(result.orderId);
       }
     }
+
     const processed = (
       await Promise.all([drain(), drain(), drain(), drain()])
     ).flat();

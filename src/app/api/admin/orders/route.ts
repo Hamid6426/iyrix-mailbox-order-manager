@@ -5,6 +5,7 @@ import { requireAdminApi } from "@/lib/auth/current-user";
 import { toErrorResponse } from "@/lib/http/error-response";
 import { orderListQuerySchema } from "@/schemas/admin-orders.schema";
 import { listOrders } from "@/services/admin-order.service";
+import type { AdminOrderList } from "@/types/admin-orders.types";
 
 export async function GET(request: Request): Promise<Response> {
   try {
@@ -13,7 +14,9 @@ export async function GET(request: Request): Promise<Response> {
       Object.fromEntries(new URL(request.url).searchParams),
     );
 
-    return Response.json(await listOrders(getDb(), user, query));
+    return Response.json(
+      (await listOrders(getDb(), user, query)) satisfies AdminOrderList,
+    );
   } catch (error) {
     unstable_rethrow(error);
     return toErrorResponse(error);

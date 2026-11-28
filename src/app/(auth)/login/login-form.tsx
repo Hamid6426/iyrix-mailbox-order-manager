@@ -5,8 +5,8 @@ import { AlertCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 
-import type { ErrorBody } from "@/lib/http/error-response";
-import type { CurrentUser } from "@/lib/user";
+import type { ErrorBody } from "@/types/api.types";
+import type { LoginResponse } from "@/types/auth.types";
 
 export function LoginForm() {
   const router = useRouter();
@@ -30,7 +30,7 @@ export function LoginForm() {
         setError(body.error);
         return;
       }
-      const { user } = (await response.json()) as { user: CurrentUser };
+      const { user } = (await response.json()) as LoginResponse;
       // Next.js keeps hidden pages alive, so clear the password.
       form.reset();
       router.push(user.role === "ADMIN" ? "/admin" : "/orders");

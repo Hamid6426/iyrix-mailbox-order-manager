@@ -6,8 +6,8 @@ import type { OrderStatus } from "@/lib/order-status";
 import type {
   AdminOrderDetail,
   AdminOrderSummary,
-} from "@/schemas/admin-orders.schema";
-import type { Provider } from "@/schemas/order.schema";
+} from "@/types/admin-orders.types";
+import type { Provider } from "@/types/order.types";
 
 /** A missing value means no filter. */
 export type OrderFilter = {

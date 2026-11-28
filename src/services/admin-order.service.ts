@@ -14,14 +14,13 @@ import {
   selectOrderSummaries,
 } from "@/repositories/admin-order.repository";
 import { insertOrderEvent } from "@/repositories/order.repository";
-import {
-  ADMIN_PAGE_SIZE,
-  type AdminOrderDetail,
-  type AdminOrderList,
-  orderIdSchema,
-  type OrderListQuery,
-  type OrderStatusCounts,
-} from "@/schemas/admin-orders.schema";
+import { ADMIN_PAGE_SIZE, orderIdSchema } from "@/schemas/admin-orders.schema";
+import type {
+  AdminOrderDetail,
+  AdminOrderList,
+  OrderListQuery,
+  OrderStatusCounts,
+} from "@/types/admin-orders.types";
 
 function assertAdmin(user: CurrentUser): void {
   if (user.role !== "ADMIN") {

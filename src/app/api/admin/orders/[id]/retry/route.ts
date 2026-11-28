@@ -4,6 +4,7 @@ import { getDb } from "@/db";
 import { requireAdminApi } from "@/lib/auth/current-user";
 import { toErrorResponse } from "@/lib/http/error-response";
 import { getOrderDetail, retryOrder } from "@/services/admin-order.service";
+import type { AdminOrderDetailResponse } from "@/types/admin-orders.types";
 
 export async function POST(
   _request: Request,
@@ -16,7 +17,7 @@ export async function POST(
 
     await retryOrder(database, user, id);
     const order = await getOrderDetail(database, user, id);
-    return Response.json({ order });
+    return Response.json({ order } satisfies AdminOrderDetailResponse);
   } catch (error) {
     unstable_rethrow(error);
     return toErrorResponse(error);

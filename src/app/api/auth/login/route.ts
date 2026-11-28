@@ -8,6 +8,7 @@ import {
 } from "@/lib/auth/session";
 import { toErrorResponse } from "@/lib/http/error-response";
 import { authenticate } from "@/services/auth.service";
+import type { LoginResponse } from "@/types/auth.types";
 
 export async function POST(request: Request): Promise<Response> {
   try {
@@ -23,7 +24,7 @@ export async function POST(request: Request): Promise<Response> {
       maxAge: SESSION_SECONDS,
     });
 
-    return Response.json({ user });
+    return Response.json({ user } satisfies LoginResponse);
   } catch (error) {
     return toErrorResponse(error);
   }

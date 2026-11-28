@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { Actor, OrderStatus } from "@/lib/order-status";
-import type { MailboxStatus } from "@/schemas/admin-orders.schema";
-import type { Provider } from "@/schemas/order.schema";
+import { ORDER_STATUSES } from "@/lib/order-status";
+import { paginationMetaSchema } from "@/schemas/api.schema";
+import { mailboxStatusSchema, providerSchema } from "@/schemas/order.schema";
 
 export const CUSTOMER_PAGE_SIZE = 10;
 const MAX_PAGE = 100_000;
@@ -12,43 +12,38 @@ export const customerOrderListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(MAX_PAGE).catch(1),
 });
 
-export type CustomerOrderListQuery = z.output<
-  typeof customerOrderListQuerySchema
->;
+export const customerOrderSummarySchema = z.object({
+  id: z.string(),
+  domain: z.string(),
+  provider: providerSchema,
+  mailboxCount: z.number(),
+  status: z.enum(ORDER_STATUSES),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+});
 
-export type CustomerOrderSummary = {
-  readonly id: string;
-  readonly domain: string;
-  readonly provider: Provider;
-  readonly mailboxCount: number;
-  readonly status: OrderStatus;
-  readonly createdAt: Date;
-  readonly updatedAt: Date;
-};
+export const customerOrderListSchema = paginationMetaSchema.extend({
+  orders: z.array(customerOrderSummarySchema),
+});
 
-export type CustomerOrderList = {
-  readonly orders: readonly CustomerOrderSummary[];
-  readonly page: number;
-  readonly pageSize: number;
-  readonly total: number;
-  /** At least 1, even when there are no orders. */
-  readonly pageCount: number;
-};
-
-export type CustomerOrderDetail = CustomerOrderSummary & {
-  readonly mailboxes: readonly {
-    readonly id: string;
-    readonly address: string;
-    readonly status: MailboxStatus;
-    readonly error: string | null;
-  }[];
+export const customerOrderDetailSchema = customerOrderSummarySchema.extend({
+  mailboxes: z.array(
+    z.object({
+      id: z.string(),
+      address: z.string(),
+      status: mailboxStatusSchema,
+      error: z.string().nullable(),
+    }),
+  ),
   /** Audit log, oldest first. Says who acted by role, never by email. */
-  readonly events: readonly {
-    readonly id: number;
-    readonly fromStatus: OrderStatus | null;
-    readonly toStatus: OrderStatus;
-    readonly actor: Actor;
-    readonly message: string | null;
-    readonly createdAt: Date;
-  }[];
-};
+  events: z.array(
+    z.object({
+      id: z.number(),
+      fromStatus: z.enum(ORDER_STATUSES).nullable(),
+      toStatus: z.enum(ORDER_STATUSES),
+      actor: z.enum(["WORKER", "ADMIN", "CUSTOMER"]),
+      message: z.string().nullable(),
+      createdAt: z.date(),
+    }),
+  ),
+});

@@ -8,12 +8,10 @@ import { StatusBadge } from "@/components/status-badge";
 import { getDb } from "@/db";
 import { requireAdminPage } from "@/lib/auth/current-user";
 import { canTransition, ORDER_STATUSES } from "@/lib/order-status";
-import {
-  type OrderListQuery,
-  orderListPageQuerySchema,
-} from "@/schemas/admin-orders.schema";
+import { orderListPageQuerySchema } from "@/schemas/admin-orders.schema";
 import { PROVIDERS } from "@/schemas/order.schema";
 import { listOrders } from "@/services/admin-order.service";
+import type { OrderListQuery } from "@/types/admin-orders.types";
 import { RetryButton } from "./retry-button";
 
 export const metadata: Metadata = {

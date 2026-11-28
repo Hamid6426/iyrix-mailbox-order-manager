@@ -7,7 +7,7 @@ import { mailboxes, orderEvents, orders, users } from "@/db/schema";
 import type { OrderStatus } from "@/lib/order-status";
 import type { CurrentUser, UserRole } from "@/lib/user";
 import { orderListQuerySchema } from "@/schemas/admin-orders.schema";
-import type { Provider } from "@/schemas/order.schema";
+import type { Provider } from "@/types/order.types";
 import {
   getOrderDetail,
   getOrderStatusCounts,

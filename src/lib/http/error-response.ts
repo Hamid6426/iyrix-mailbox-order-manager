@@ -1,14 +1,7 @@
 import { z, ZodError } from "zod";
 
 import { type ErrorCode, isDomainError, isErrorCode } from "@/lib/errors";
-
-export type ErrorBody = {
-  readonly error: {
-    readonly code: ErrorCode | "VALIDATION_ERROR" | "INTERNAL_ERROR";
-    readonly message: string;
-    readonly fields?: Readonly<Record<string, string[] | undefined>>;
-  };
-};
+import type { ErrorBody } from "@/types/api.types";
 
 const STATUS_BY_CODE: Record<ErrorCode, number> = {
   FORBIDDEN: 403,
