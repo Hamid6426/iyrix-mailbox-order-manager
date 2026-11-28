@@ -1,6 +1,6 @@
 # Mailbox Order Manager
 
-**Demo video:** coming soon
+**Demo video:** [watch (2 min 16 s)](public/iyrix-mailbox-order-manager-full-video.mp4)
 
 An internal tool for ordering pre-warmed Google and Microsoft mailboxes. Next.js, PostgreSQL, Drizzle, Radix Themes and a background worker.
 
