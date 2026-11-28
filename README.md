@@ -2,7 +2,7 @@
 
 **Demo video:** coming soon
 
-An internal tool for ordering pre-warmed Google and Microsoft mailboxes. Next.js, PostgreSQL, Drizzle and a background worker.
+An internal tool for ordering pre-warmed Google and Microsoft mailboxes. Next.js, PostgreSQL, Drizzle, Radix Themes and a background worker.
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [AI worklog](docs/AI_WORKLOG.md)
@@ -20,10 +20,10 @@ An internal tool for ordering pre-warmed Google and Microsoft mailboxes. Next.js
 git clone https://github.com/Hamid6426/iyrix-mailbox-order-manager.git
 cd iyrix-mailbox-order-manager
 npm ci
-cp .env.example .env.local
+cp .env.example .env
 ```
 
-Open `.env.local` and fill in two empty values:
+Open `.env` and fill in two empty values:
 
 | Setting             | Value                                                  |
 | ------------------- | ------------------------------------------------------ |
@@ -53,6 +53,8 @@ npm run worker    # provisions waiting orders
 ```
 
 `npm run worker -- --once` exits when no order is waiting.
+
+`npm run docker:dev:down` stops the database. Data is kept.
 
 ## Logins
 
@@ -137,11 +139,12 @@ The first image build takes several minutes. After changing dependencies, run `n
 
 ## Using Docker
 
-The npm scripts call `podman compose`. With Docker, run the same command with `docker compose`. To start the database:
+The npm scripts call `podman compose`. With Docker, run the same commands with `docker compose`:
 
 ```bash
-docker compose -p iyrix-dev --env-file .env.local \
-  -f docker-compose.yml -f docker-compose.dev.yml up -d db
+docker compose up -d db      # database only
+docker compose up -d --build # database, app and worker
+docker compose down
 ```
 
 Docker has not been tested. The project was built with Podman.
@@ -169,6 +172,6 @@ Docker has not been tested. The project was built with Podman.
 
 **Not finished or not tested**
 
-- Production is not ready: no migration step and no first user (the seed refuses to run in production). The production containers have not been started, and the production worker image has not been built.
+- The setup is for local use only. There is no production deployment, and the seed refuses to run with `NODE_ENV=production`.
 - Tests cover rules, services and the database. Pages and route handlers have no automated tests.
 - Drizzle is a release candidate (`1.0.0-rc.6`).

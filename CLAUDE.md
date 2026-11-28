@@ -6,7 +6,7 @@ Customers order pre-warmed Google or Microsoft mailboxes. A background worker pr
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict), PostgreSQL 18, Drizzle 1.0 release candidate with `pg`, zod, Vitest, Tailwind 4, Podman.
+Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict), PostgreSQL 18, Drizzle 1.0 release candidate with `pg`, zod, Vitest, Tailwind 4, Radix Themes, lucide-react, Podman.
 
 ## Commands
 
@@ -24,6 +24,7 @@ Next.js 16 (App Router, Cache Components), React 19, TypeScript (strict), Postgr
 | `npm run lint`            | ESLint                                            |
 | `npm run format`          | Prettier                                          |
 | `npm run docker:dev`      | Database, app and worker in containers            |
+| `npm run docker:dev:down` | Stop the containers, keep the data                |
 | `npm run docker:dev:deps` | Rebuild after changing dependencies in containers |
 
 Before calling a change done: `typecheck`, `lint`, `format:check`, `test`, `build`.
@@ -36,7 +37,8 @@ src/components     UI shared by admin and dash pages (Radix UI + lucide-react)
 src/db             schema, connection, seed, types
 src/lib            pure rules, errors, auth, http helpers, mailbox providers
 src/repositories   database queries only
-src/schemas        zod schemas and boundary DTO types
+src/schemas        zod schemas
+src/types          boundary types, derived from the schemas where one exists
 src/services       workflows and permission checks, own the transactions
 src/worker         the worker process
 tests/unit         unit tests mirroring src/
@@ -59,7 +61,6 @@ tests/integration  tests against a real database
 - Read the Next.js docs in `node_modules/next/dist/docs/` before writing Next.js code.
 - With Cache Components, `cookies()`, `params`, `searchParams` and queries must be inside `<Suspense>`. `crypto.randomUUID()` during render breaks the build.
 - Never call `getDb()` at module level: `next build` runs without database settings.
-- `drizzle-kit` loads `.env` (production) by itself. Run it only through the `db:*` scripts.
-- `podman-compose` ignores `name:` in override files, so the scripts pass `-p`.
+- There is one `.env` file and one `docker-compose.yml`, for local use only.
 - Tailwind runs through the Turbopack loader in `next.config.ts`. There is no PostCSS config.
-- Do not commit `.env` or `.env.local`.
+- Do not commit `.env`.

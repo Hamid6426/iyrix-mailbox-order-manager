@@ -9,7 +9,7 @@ COPY package.json package-lock.json ./
 # The cache mount keeps downloaded packages between builds.
 RUN --mount=type=cache,target=/root/.npm npm ci
 
-# Development: source is bind mounted over /app by docker-compose.dev.yml.
+# Development: source is bind mounted over /app by docker-compose.yml.
 FROM deps AS dev
 ENV NODE_ENV=development
 COPY . .
