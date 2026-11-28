@@ -53,7 +53,7 @@ Demo logins (local only):
 
 ## Login
 
-`POST /api/auth/login` sets a session cookie that lasts 8 hours.
+Sign in at http://localhost:3000/login. The page calls `POST /api/auth/login`, which sets a session cookie that lasts 8 hours.
 
 ```bash
 curl -i http://localhost:3000/api/auth/login \
