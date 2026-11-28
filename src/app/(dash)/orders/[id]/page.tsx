@@ -1,12 +1,4 @@
-import {
-  Card,
-  DataList,
-  Flex,
-  Heading,
-  Link as RadixLink,
-  Table,
-  Text,
-} from "@radix-ui/themes";
+import { Card, DataList, Flex, Heading, Table, Text } from "@radix-ui/themes";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -39,12 +31,13 @@ export default function OrderPage({ params }: PageProps<"/orders/[id]">) {
   return (
     <Flex direction="column" gap="6">
       <div>
-        <RadixLink asChild size="2" weight="medium">
-          <Link href="/orders" className="inline-flex items-center gap-1.5">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to orders
-          </Link>
-        </RadixLink>
+        <Link
+          href="/orders"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-gray-900"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to orders
+        </Link>
       </div>
       <Suspense
         fallback={
