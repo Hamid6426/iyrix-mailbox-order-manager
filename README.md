@@ -66,7 +66,7 @@ Demo users, for local use only.
 | Customer | alice@example.com | alice-demo-123 |
 | Customer | bob@example.com   | bob-demo-123   |
 
-There is no logout button. To switch users, sign in again at http://localhost:3000/login.
+To switch users, press **Sign out** in the sidebar or on the home page.
 
 ## Try it
 
@@ -79,6 +79,8 @@ There is no logout button. To switch users, sign in again at http://localhost:30
 
 | Address              | Who      | What                                                  |
 | -------------------- | -------- | ----------------------------------------------------- |
+| `/`                  | Everyone | Home page with sign in                                |
+| `/login`             | Everyone | Sign in                                               |
 | `/orders`            | Customer | Own orders                                            |
 | `/orders/new`        | Customer | Create an order                                       |
 | `/orders/[id]`       | Customer | Mailbox status and audit log                          |
@@ -91,6 +93,7 @@ There is no logout button. To switch users, sign in again at http://localhost:30
 | Endpoint                            | What it does                                     |
 | ----------------------------------- | ------------------------------------------------ |
 | `POST /api/auth/login`              | Sets a session cookie that lasts 8 hours         |
+| `POST /api/auth/logout`             | Removes the session cookie                       |
 | `GET /api/admin/orders`             | List orders. Query: `status`, `provider`, `page` |
 | `GET /api/admin/orders/[id]`        | One order with mailboxes and audit log           |
 | `POST /api/admin/orders/[id]/retry` | Move a failed order back to `PENDING`            |
@@ -160,7 +163,8 @@ Docker has not been tested. The project was built with Podman.
 
 **Accounts**
 
-- No logout, and no way to create users apart from the seed.
+- No way to create users apart from the seed.
+- Signing out removes the cookie. A copied session token stays valid until it expires.
 - A removed or demoted user keeps access until the session ends (8 hours).
 - After 5 failed sign ins an email is blocked for up to 15 minutes. The count is held in memory, and anyone who knows an email can trigger the block.
 
