@@ -2,7 +2,8 @@ export type ErrorCode =
   | "FORBIDDEN"
   | "IDEMPOTENCY_CONFLICT"
   | "INVALID_CREDENTIALS"
-  | "INVALID_TRANSITION";
+  | "INVALID_TRANSITION"
+  | "TOO_MANY_ATTEMPTS";
 
 /** A failure the caller caused. Its message is safe to show to them. */
 export abstract class DomainError extends Error {
@@ -15,6 +16,16 @@ export class InvalidCredentialsError extends DomainError {
 
   constructor() {
     super("Wrong email or password.");
+  }
+}
+
+export class TooManyAttemptsError extends DomainError {
+  override readonly name = "TooManyAttemptsError";
+  readonly code = "TOO_MANY_ATTEMPTS";
+
+  constructor(readonly retryAfterSeconds: number) {
+    const minutes = Math.ceil(retryAfterSeconds / 60);
+    super(`Too many sign in attempts. Try again in ${minutes} min.`);
   }
 }
 

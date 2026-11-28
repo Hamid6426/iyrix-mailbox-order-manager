@@ -55,6 +55,8 @@ Demo logins (local only):
 
 Sign in at http://localhost:3000/login. The page calls `POST /api/auth/login`, which sets a session cookie that lasts 8 hours.
 
+After 5 failed attempts for an email, sign in is blocked for up to 15 minutes. The count is held in memory, so a restart clears it and it is not shared between app instances. Anyone who knows an email can trigger the block for it.
+
 ```bash
 curl -i http://localhost:3000/api/auth/login \
   -H "content-type: application/json" \

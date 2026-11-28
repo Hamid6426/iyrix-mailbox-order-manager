@@ -1,6 +1,10 @@
 import { z, ZodError } from "zod";
 
-import { DomainError, type ErrorCode } from "../domain/errors";
+import {
+  DomainError,
+  type ErrorCode,
+  TooManyAttemptsError,
+} from "../domain/errors";
 
 export type ErrorBody = {
   readonly error: {
@@ -15,6 +19,7 @@ const STATUS_BY_CODE: Record<ErrorCode, number> = {
   INVALID_CREDENTIALS: 401,
   IDEMPOTENCY_CONFLICT: 409,
   INVALID_TRANSITION: 409,
+  TOO_MANY_ATTEMPTS: 429,
 };
 
 /** The one place that turns a thrown error into an HTTP response. */
@@ -28,10 +33,14 @@ export function toErrorResponse(error: unknown): Response {
     });
   }
   if (error instanceof DomainError) {
-    return respond(STATUS_BY_CODE[error.code], {
+    const response = respond(STATUS_BY_CODE[error.code], {
       code: error.code,
       message: error.message,
     });
+    if (error instanceof TooManyAttemptsError) {
+      response.headers.set("retry-after", String(error.retryAfterSeconds));
+    }
+    return response;
   }
   // Details of unexpected errors stay in the server log.
   console.error(error);
